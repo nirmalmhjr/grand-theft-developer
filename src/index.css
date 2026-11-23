@@ -25,6 +25,26 @@
   --color-page: #111117; /* live site body background */
 }
 
+/* Fluid unit, from the live site: 1u = 1% of min(viewport width, 2560px) / --x0, where --x0
+   steps with the breakpoint. Live "spacing N" tokens are N * var(--u).
+   --gutter is the live page's side padding. */
+:root {
+  --x0: 1;
+  --u: calc(min(1vw, 25.6px) / var(--x0));
+  --gutter: 7.5vw;
+}
+@media (min-width: 768px) and (max-width: 1023.98px) { :root { --x0: 3; } }
+@media (min-width: 1024px) { :root { --x0: 3.5; --gutter: 10vw; } }
+@media (min-width: 1440px) { :root { --x0: 4; --gutter: 13vw; } }
+@media (min-width: 1920px) { :root { --gutter: calc(64 * var(--u)); } }
+@media (min-aspect-ratio: 2.25) { :root { --x0: 4.5; } }
+@media (max-width: 767.98px) and (orientation: landscape) { :root { --x0: 2; --gutter: 15vw; } }
+
+:where(a, button):focus-visible {
+  outline: 2px solid #ffb2c6;
+  outline-offset: 3px;
+}
+
 html,
 body {
   color-scheme: dark;

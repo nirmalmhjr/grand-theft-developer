@@ -1,0 +1,88 @@
+/* Navbar. Sizes in --u units (see index.css). Measured on the live site at 375/768/1024/1440/1920/2560. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 90;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100vw;
+  padding: calc(6 * var(--u));
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .nav { padding: calc(7 * var(--u)); }
+}
+@media (min-width: 1024px) {
+  .nav { padding: calc(10 * var(--u)); }
+}
+
+.nav > *,
+.nav-end > * {
+  pointer-events: auto;
+}
+
+.nav-logo,
+.nav-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 9999px;
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* GTD monogram: sits where the live VI mark sits (9u wide). */
+.nav-logo span {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: calc(9 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.nav-end {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+@media (min-width: 1024px) {
+  .nav-end { gap: calc(4 * var(--u)); }
+}
+
+.nav-pill {
+  height: calc(10 * var(--u));
+  padding: 0 calc(5 * var(--u));
+  font-size: calc(3.5 * var(--u));
+  background: #ffb2c6;
+  color: #0c0d1b;
+}
+.nav-pill[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+
+/* Menu icon: two bars. */
+.nav-bars {
+  --bar: round(calc(1 * var(--u)), 0.5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--bar);
+}
+.nav-bars span {
+  display: block;
+  width: calc(5 * var(--u));
+  height: var(--bar);
+  background: currentColor;
+}
+@media (min-width: 768px) {
+  .nav-bars { --bar: round(calc(1.5 * var(--u)), 0.5px); }
+  .nav-bars span { width: calc(7 * var(--u)); }
+}

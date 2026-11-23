@@ -119,13 +119,13 @@ This file is the only context that carries between prompts and sessions. Keep it
 
 ## Progress
 
-**Done:** name set to Nirmal everywhere (index.html, CONTENT.md). Scaffold. Vite + React 19, Tailwind v4 (`@tailwindcss/vite`), GSAP installed; starter code removed. Empty page on `#111117` with `brand/logo-poster.png` centred (placeholder for the loader/hero). GTD gradient favicon (`public/favicon.svg`). Outfit and Barlow Condensed loaded via `@font-face` in `src/index.css`; Tailwind tokens `font-sans`, `font-display`, `bg-page`. Page title and meta description set in `index.html`.
+**Done:** name set to Nirmal everywhere (index.html, CONTENT.md). Scaffold (Vite + React 19, Tailwind v4, GSAP, Lenis installed, playwright-core dev dep); GTD favicon; fonts. `src/content.js` (`LINKS`, `NAVBAR`, `HERO`, `DISCLAIMER`). **Navbar and Hero, layout only** (`src/components/Navbar.jsx`, `Hero.jsx`, `navbar.css`, `hero.css`): hero uses the full `poster` + `poster-logo` layers (desktop 16:9, `mobile/` square set below aspect 1); boxes match live within 1px at 375, 768, 1024, 1440, 1920, 2560 and phone landscape 667×375 (`tools/diff-hero.mjs` after `tools/measure.mjs`), apart from the promo-banner offset below. `tools/` also has `rootvars.mjs`.
 
 **In progress:** none.
 
-**Next:** install Lenis; build `tools/` measuring script (playwright-core); `src/content.js` + `LINKS`; loader, navbar, hero.
+**Next:** loader; Lenis; hero intro (shards) and hero-scroll handoff; navbar "Hire Me" pill reveal on scroll, menu panel; cursor glow and the fixed background layers (live `_1637kzg*`, z -4…-2); then Meet the Developer onward.
 
-**Open differences:** the centred logo is a placeholder, not the hero. Favicon is hand-drawn SVG (GTD monogram), not matched to anything on the live site. Mobile `hero/mobile/poster.avif` is 640² while every other mobile hero layer is 1366²: check it matches the intro's last frame before using it.
+**Open differences:** Hero/nav have no animation yet (nav "Hire Me" pill is rendered `visibility:hidden`; menu button does nothing). Live has a 60px (52px mobile) promo banner we don't build, so our hero content sits banner/2 higher and our nav banner-height higher. Text widths differ from live: our copy and Outfit instead of ArtDeco. Hero button colours (`#fed6e3` on `#693c56`, from the live CSS vars) and glow are a static pick from a pulsing animation: recheck when animating. Live's fixed scroll-down chevron at the bottom of the hero is not built (not in the page map: ask). Tech tags are plain uppercase text, wrapping to two rows on small widths. The nav monogram is plain "GTD" text in Barlow Condensed, not a drawn mark. Mobile `hero/mobile/poster.avif` is 640² while every other mobile hero layer is 1366²: check it matches the intro's last frame before using it. Portrait phones show the square poster cropped to 160:177 by `object-fit: cover` (live ships a separate crop). Favicon is hand-drawn SVG.
 
 ## Findings
 
@@ -146,3 +146,6 @@ This file is the only context that carries between prompts and sessions. Keep it
   - `site/footer/logo.avif` 807×540.
   - `source/` (never shipped): `posters/` 941×1672 ×4, `squares/` ~1254² ×5, `scenes/` ~16:9 ×6, `banners/` ×3, `projects/` ×3, `clients/` ×2, `blog/` ×3, `hero-masks/desktop|mobile/shard-01…10.png` (outlines of the 10 intro pieces).
   - No slot uses `source/posters` ×4, `squares` ×5 or `scenes/code-master-supercar`: presumably hero shard material.
+- **Live fluid unit** (from the live CSS, `--jhqn1x0/1x1`): `u = min(1vw, 25.6px) / x0`; `x0` = 1 below 768 (2 in phone landscape), 3 at 768–1023, 3.5 at 1024–1439, 4 from 1440, 4.5 when aspect ≥ 2.25. Live "spacing N" tokens = N·u; in our CSS `calc(N * var(--u))` (`index.css`). Page gutter: 7.5vw (<1024; 15vw phone landscape), 10vw (≥1024), 13vw (≥1440), 64u (≥1920).
+- **Live hero** (`_191jtbm*`): 100svh grid, centred; stack width `min(100%,120svh)` (aspect .6–1: `min(80%,60svh)` and 1:1 poster; ≥2.25: `min(100%,150svh)`, poster 64:27; phones portrait `min(100%,40svh)`, poster 160:177); gap 8u (6u phones, 5u wide). Tagline 5.5u/4u (6u/4u phone portrait), button 14u high, 4.5u text, 7u side padding (phones 12u, 4u, 6u). Navbar padding 10u (≥1024), 7u (768–1023), 6u; icon buttons 12u; "Hire Me" pill 10u high, 3.5u text, 5u padding. Phone portrait order: tagline above poster, tags, then button. Rules read from `/VI/_next/static/chunks/03wko~gpfb-_d.css` and `07.r0atkpb2q2.css`; live uses ArtDeco fonts (not ours).
+- Live nav/hero entrance is animated, so measurements taken within ~10 s of load are mid-animation: use `--wait=14000`.
