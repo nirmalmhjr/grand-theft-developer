@@ -1,0 +1,16 @@
+/* Four wide cards (live: feature cards). Section padding 16u / 32u (phones 10u / 20u), row gap 8u (phones 7u),
+   cards span the content width at 5:2: all measured at 1440, 768 and 375. */
+.hl { padding: calc(16 * var(--u)) 0 calc(32 * var(--u)); }
+.hl-grid {
+  display: grid;
+  row-gap: calc(8 * var(--u));
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: 2560px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+@media (max-width: 767.98px) {
+  .hl { padding: calc(10 * var(--u)) 0 calc(20 * var(--u)); }
+  .hl-grid { row-gap: calc(7 * var(--u)); }
+}

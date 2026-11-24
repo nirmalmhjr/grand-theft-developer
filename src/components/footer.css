@@ -1,0 +1,88 @@
+/* Footer. Layout and sizes from the live CSS, measured at 375 / 768 / 1440: section padding 16u / 32u (phones 10u / 20u),
+   8u between blocks, logo 144px wide (162px from 1024), pill 6u x 12u, social buttons 12u, links and legal text 3u. */
+.ft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(16 * var(--u)) 0 calc(32 * var(--u));
+  color: #ccc2f5;
+}
+@media (max-width: 767.98px) { .ft { padding: calc(10 * var(--u)) 0 calc(20 * var(--u)); } }
+
+.ft-logo { display: block; width: 144px; border-radius: 4px; }
+@media (min-width: 1024px) { .ft-logo { width: 162px; } }
+@media (min-width: 1920px) { .ft-logo { width: 180px; } }
+@media (min-width: 2560px) { .ft-logo { width: 198px; } }
+.ft-logo img { display: block; width: 100%; height: auto; aspect-ratio: 807 / 540; }
+
+.ft-body { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); width: 100%; box-sizing: border-box; padding: 0 var(--gutter); }
+@media (max-width: 767.98px) { .ft-body { padding: 0 calc(8 * var(--u)); } }
+
+.ft-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(10 * var(--u));
+  box-sizing: border-box;
+  width: min(100%, 880px);
+  padding: calc(6 * var(--u)) calc(12 * var(--u));
+  border: 1px solid #ffffff2e;
+  border-radius: 1000px;
+  color: #fff;
+  text-decoration: none;
+  transition: background-color 0.5s ease-out, border-color 0.5s ease-out;
+}
+.ft-pill:hover { background: #ffffff0f; border-color: #ffffff52; }
+@media (min-width: 1920px) { .ft-pill { width: min(100%, 1004px); } }
+@media (min-width: 2560px) { .ft-pill { width: min(100%, 1118px); } }
+.ft-pill-title {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(3.75 * var(--u));
+  font-size: calc(5 * var(--u));
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.004em;
+  text-transform: uppercase;
+}
+.ft-pill-title svg { width: calc(7.5 * var(--u)); height: calc(7.5 * var(--u)); color: #ffb2c6; }
+.ft-pill-text { max-width: calc(125 * var(--u)); font-size: calc(4.375 * var(--u)); line-height: 1.5; letter-spacing: -0.025em; }
+@media (max-width: 767.98px) {
+  .ft-pill { flex-direction: column; align-items: flex-start; gap: calc(2 * var(--u)); padding: calc(6 * var(--u)) calc(8 * var(--u)); border-radius: calc(4.27 * var(--u)); }
+  .ft-pill-title { font-size: calc(4.27 * var(--u)); line-height: 1.5; }
+  .ft-pill-text { font-size: calc(3.73 * var(--u)); letter-spacing: -0.025em; }
+}
+
+.ft-nav { display: flex; flex-direction: column; align-items: center; gap: calc(3 * var(--u)); }
+.ft-nav ul { display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.ft-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  border-radius: 1000px;
+  color: #ccc2f5;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out;
+}
+.ft-social a:hover { background: #ffffff1a; color: #fff; }
+.ft-social svg { width: calc(5 * var(--u)); height: calc(5 * var(--u)); }
+.ft-links { flex-wrap: wrap; gap: calc(2 * var(--u)) calc(5 * var(--u)); }
+.ft-links a { display: block; color: #ccc2f5; font-size: calc(3 * var(--u)); line-height: 1.5; letter-spacing: -0.015em; text-decoration: none; }
+.ft-links a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 767.98px) { .ft-links { gap: calc(2 * var(--u)) calc(4 * var(--u)); } }
+
+.ft-badge { display: flex; align-items: flex-start; gap: calc(4.5 * var(--u)); color: #fff; text-decoration: none; border-radius: 4px; }
+.ft-badge-img { flex: none; display: block; width: 48px; height: 72px; }
+.ft-badge-text { display: flex; flex-direction: column; gap: calc(3 * var(--u)); width: calc(70 * var(--u)); font-size: calc(3 * var(--u)); line-height: 1.5; letter-spacing: -0.015em; }
+.ft-badge-text span:first-child { font-weight: 600; }
+.ft-badge-text hr { width: 100%; height: 1px; margin: 0; border: 0; background: #1f1f38; }
+@media (max-width: 1023.98px) { .ft-badge-text { width: calc(65 * var(--u)); } }
+@media (max-width: 767.98px) { .ft-badge-text { width: calc(39 * var(--u)); } }
+
+.ft-legal { display: flex; flex-direction: column; align-items: center; gap: calc(1 * var(--u)); margin: 0; font-size: calc(3 * var(--u)); line-height: 1.5; letter-spacing: -0.015em; text-align: center; color: #ccc2f5; }
+@media (max-width: 767.98px) { .ft-legal { font-size: calc(3 * var(--u)); } }

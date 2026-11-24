@@ -5,6 +5,11 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import MeetDeveloper from './components/MeetDeveloper.jsx'
 import Services from './components/Services.jsx'
+import Kathmandu from './components/Kathmandu.jsx'
+import Highlights from './components/Highlights.jsx'
+import Clients from './components/Clients.jsx'
+import Blog from './components/Blog.jsx'
+import Footer from './components/Footer.jsx'
 import { startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './lib/scroll.js'
 import { loadHeroAssets } from './lib/heroAssets.js'
 
@@ -69,7 +74,12 @@ export default function App() {
         <Hero ref={hero} navRef={navRef} lightRef={lightRef} overlayRef={overlayRef} onIntroDone={() => setIntro('done')} introDone={intro === 'done'} />
         <MeetDeveloper lightRef={lightRef} />
         <Services lightRef={lightRef} />
+        <Kathmandu lightRef={lightRef} />
+        <Highlights />
+        <Clients />
+        <Blog />
       </main>
+      <Footer />
       {!loaderGone && <Loader ready={ready} onFadeout={onFadeout} onDone={onLoaderDone} />}
     </div>
   )

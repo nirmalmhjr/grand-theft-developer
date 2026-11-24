@@ -2,7 +2,7 @@
 
 Every word on the Grand Theft Developer page, section by section, in page order. Edit this file to make the portfolio yours. Where a card names its art, keep the copy matching what the picture shows. `AGENTS.md` has the rules for using it (voice, samples, disclaimer).
 
-**Page:** title "Grand Theft Developer · Nirmal, Frontend Developer". Description: "Portfolio of Nirmal, a front developer in Miami. Fan-made GTA VI-style portfolio. Not affiliated with Rockstar Games."
+**Page:** title "Grand Theft Developer · Nirmal, Frontend Developer". Description: "Portfolio of Nirmal, a front developer in Kathmandu. Fan-made GTA VI-style portfolio. Not affiliated with Rockstar Games."
 
 **Navbar:** GTD monogram (links to the top), menu icon, pill "Hire Me".
 
@@ -21,15 +21,15 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 - Card 1 (the big card, neon-sign art): title "Code Rescue"; text "For existing teams: slow pages, flaky deploys or a codebase nobody wants to touch. I find the problems, fix them and leave it documented."; button "See What's Included"
 - Card 2 (the wide card, rooftop art): eyebrow "For new products"; title "Full-Stack / Builds"; text "Product, API and database, designed and shipped end to end, from the first sketch to production. Typically six to ten weeks."; button "Start a Project"
 
-**Miami, USA.**
-- Title: "Miami, USA."
+**Kathmandu, Nepal.** (scroll-scrubbed city video behind the text)
+- Title: "Kathmandu, Nepal."
 - Bio: "I'm Nirmal, a full-stack developer who has spent eight years building products for startups, agencies and teams that need to ship fast without breaking things. I work across the whole stack, from the interface people see to the API and database behind it, and I care about code the next developer will thank me for."
 
 **Four wide cards** (in this order, text alternating left and right, so each sits where its art leaves room)
 | Eyebrow | Title | Text | Button |
 |---|---|---|---|
-| Status | Open to Work | Available for freelance and contract work from spring 2027, remote or on site in Miami. | Hire Me |
-| Community | After Hours | When the deploy's done, I'm out with Miami's dev crowd: meetups, talks and the occasional late-night hackathon. | View All |
+| Status | Open to Work | Available for freelance and contract work from spring 2027, remote or on site in Kathmandu. | Hire Me |
+| Community | After Hours | When the deploy's done, I'm out with Kathmandu's dev crowd: meetups, talks and the occasional late-night hackathon. | View All |
 | Case Study | The Heist: Shipped in Six Weeks | How I rebuilt a booking platform's checkout and cut drop-offs by 31%. | Read the Case Study |
 | Personal | Off the Clock | Open-source contributor, weekend game jammer and the one who always brings the coffee to the meetup. | More About Me |
 

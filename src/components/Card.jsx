@@ -63,7 +63,7 @@ export default function Card({
       style={style}
       data-title-size={titleSize}
     >
-      <picture className="card-art" ref={image}>
+      <picture className="card-art" ref={image} style={kind === 'stack' ? { '--art': `url(${art.desktop})` } : undefined}>
         {art.mobile && <source media="(max-width: 767.98px) and (orientation: portrait)" srcSet={art.mobile} />}
         <img src={art.desktop} alt="" draggable="false" style={mobilePosition ? { '--mobile-position': mobilePosition } : undefined} />
       </picture>

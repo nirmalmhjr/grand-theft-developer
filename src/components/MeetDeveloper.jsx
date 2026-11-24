@@ -4,6 +4,7 @@ import { MEET } from '../content.js'
 import { MEET_ART } from '../lib/art.js'
 import { reducedMotion } from '../lib/scroll.js'
 import Card, { PlayIcon } from './Card.jsx'
+import Carousel from './Carousel.jsx'
 import './meet.css'
 
 const PROJECT_BG = ['#21254c', '#31223e', '#4b2f54']
@@ -24,30 +25,6 @@ export default function MeetDeveloper({ lightRef }) {
   const play = useRef(null)
   const cards = useRef(null)
   const [staticMode] = useState(reducedMotion)
-  const row = useRef(null)
-  const [page, setPage] = useState(0)
-  const [pages, setPages] = useState(3)
-
-  // Below 1280px the three project cards are a swipeable row (2 per view from 768px, 1 on phones) with a dot pager.
-  useEffect(() => {
-    const el = row.current
-    const count = () => (window.matchMedia('(min-width: 768px)').matches ? 2 : 3)
-    const sync = () => {
-      const n = count()
-      setPages(n)
-      const max = el.scrollWidth - el.clientWidth
-      setPage(max > 0 ? Math.round((el.scrollLeft / max) * (n - 1)) : 0)
-    }
-    sync()
-    el.addEventListener('scroll', sync, { passive: true })
-    window.addEventListener('resize', sync)
-    return () => { el.removeEventListener('scroll', sync); window.removeEventListener('resize', sync) }
-  }, [])
-  const goTo = (i) => {
-    const el = row.current
-    el.scrollTo({ left: (el.scrollWidth - el.clientWidth) * (i / (pages - 1)), behavior: reducedMotion() ? 'auto' : 'smooth' })
-  }
-
   useEffect(() => {
     if (staticMode) return
     const light = lightRef.current
@@ -119,31 +96,18 @@ export default function MeetDeveloper({ lightRef }) {
           eyebrow={featured.eyebrow} title={featured.title} button={featured.button} icon="play"
           art={MEET_ART.featured} href={featured.link}
         />
-        <div className="mtd-row-wrap" ref={row}>
-          <ul className="mtd-row">
-            {projects.map((p, i) => (
-              <li className="mtd-col" key={p.title}>
-                <Card
-                  kind="project" bg={PROJECT_BG[i]} eyebrowColor={PROJECT_EYEBROW[i]}
-                  eyebrow={p.eyebrow} title={p.title} titleSize={titleSize(p.title)} play
-                  art={MEET_ART.projects[i]} href={p.link}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mtd-pager" role="group" aria-label="Projects">
-          {Array.from({ length: pages }, (_, i) => (
-            <button
-              key={i}
-              type="button"
-              className={`mtd-dot${i === page ? ' is-active' : ''}`}
-              aria-label={`Show projects ${i + 1} of ${pages}`}
-              aria-current={i === page}
-              onClick={() => goTo(i)}
+        <Carousel
+          off={1280}
+          className="mtd-car"
+          label="Projects"
+          items={projects.map((p, i) => (
+            <Card
+              kind="project" bg={PROJECT_BG[i]} eyebrowColor={PROJECT_EYEBROW[i]}
+              eyebrow={p.eyebrow} title={p.title} titleSize={titleSize(p.title)} play
+              art={MEET_ART.projects[i]} href={p.link}
             />
           ))}
-        </div>
+        />
       </div>
     </section>
   )

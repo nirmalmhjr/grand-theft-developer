@@ -172,3 +172,19 @@
 @media (max-width: 767.98px) and (orientation: landscape) {
   .card { --pad: calc(8 * var(--u)); }
 }
+
+/* Stack cards (clients): the art is taller than the slot, so it sits whole, full height, centred, over a blurred copy of
+   itself that fills the sides (nothing cropped, nothing painted under the text). Its own soft bottom third carries the text.
+   Live: 6 of 12 columns, title 17u. */
+.card--stack { height: 100%; align-items: flex-end; --mask: linear-gradient(0deg, #0000 0%, #0000 36%, #000 66%); }
+.card--stack .card-art::before { content: ''; position: absolute; inset: -8%; background: var(--art) 50% 0 / cover; filter: blur(28px); }
+.card--stack .card-art img { position: relative; object-fit: contain; object-position: 50% 0; }
+.card--stack .card-text { max-width: none; width: 100%; }
+.card--stack .card-title { font-size: calc(10 * var(--u)); }
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .card.card--stack { flex-direction: row; align-items: flex-end; padding: var(--pad); }
+  .card--stack::before { display: none; }
+  .card--stack { --mask: linear-gradient(0deg, #0000 0%, #0000 36%, #000 66%); }
+  .card--stack .card-art img { object-position: 50% 0; }
+  .card--stack .card-title { font-size: calc(8 * var(--u)); }
+}

@@ -1,0 +1,49 @@
+/* Swipeable row + pager (shared). Gaps are the live row gaps, measured at 375/768/1024/1440/1920/2560. */
+.car {
+  --gap: 12px;
+  --per-view: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.car::-webkit-scrollbar { display: none; }
+.car-row { display: flex; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.car-col {
+  flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) { .car { --gap: 16px; } }
+@media (min-width: 1024px) { .car { --gap: 18px; } }
+@media (min-width: 1440px) { .car { --gap: 22.5px; } }
+@media (min-width: 1920px) { .car { --gap: 25px; } }
+@media (min-width: 2560px) { .car { --gap: 27.5px; } }
+
+/* From these widths the row is plain layout: nothing scrolls and the pager goes away. */
+@media (min-width: 768px) { .car--off-768.car { overflow: visible; } .car--off-768.car-pager { display: none; } }
+@media (min-width: 1280px) { .car--off-1280.car { overflow: visible; } .car--off-1280.car-pager { display: none; } }
+
+.car-pager {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--u));
+  height: calc(12 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border-radius: 1000px;
+  background: #ffffff0d;
+}
+.car-dot {
+  position: relative;
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff3;
+  cursor: pointer;
+}
+.car-dot::after { content: ''; position: absolute; inset: calc(-4 * var(--u)); } /* bigger touch target */
+.car-dot.is-active { background: #fff; }

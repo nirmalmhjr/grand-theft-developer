@@ -1,0 +1,8 @@
+/* Clients (live: Shop): two cards, 6 of 12 columns each from 768px (one per view and a pager on phones).
+   Card aspect (w/h) measured live: .840 / .812 / .898 / .899 / .929 / .888 / .960 at 375 / 768 / 1024 / 1279 / 1440 / 1920 / 2560. */
+.cli-car .car-col { aspect-ratio: 0.84; }
+@media (min-width: 768px) { .cli-car { --per-view: 2; } .cli-car .car-col { aspect-ratio: 0.812; } }
+@media (min-width: 1024px) { .cli-car .car-col { aspect-ratio: 0.898; } }
+@media (min-width: 1440px) { .cli-car .car-col { aspect-ratio: 0.9287; } }
+@media (min-width: 1920px) { .cli-car .car-col { aspect-ratio: 0.888; } }
+@media (min-width: 2560px) { .cli-car .car-col { aspect-ratio: 0.96; } }

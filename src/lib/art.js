@@ -1,5 +1,5 @@
-// Every picture the Meet the Developer and Services sections use (all cut to size in src/assets/site).
-const files = import.meta.glob('../assets/site/{meet-the-developer,services}/*.avif', { eager: true, query: '?url', import: 'default' })
+// Every picture the page's sections use (all cut to size in src/assets/site).
+const files = import.meta.glob('../assets/site/{meet-the-developer,services,highlights,clients,blog,footer}/*.avif', { eager: true, query: '?url', import: 'default' })
 const url = (path) => files[`../assets/site/${path}`]
 
 export const MEET_ART = {
@@ -16,3 +16,16 @@ export const SERVICES_ART = {
   tall: { desktop: url('services/card-tall-desktop.avif'), mobile: url('services/card-tall-mobile.avif') },
   short: { desktop: url('services/card-short.avif') },
 }
+
+export const HIGHLIGHT_ART = {
+  openToWork: { desktop: url('highlights/open-to-work.avif') },
+  afterHours: { desktop: url('highlights/after-hours.avif') },
+  theHeist: { desktop: url('highlights/the-heist.avif') },
+  offTheClock: { desktop: url('highlights/off-the-clock.avif') },
+}
+
+export const CLIENT_ART = [{ desktop: url('clients/clients.avif') }, { desktop: url('clients/testimonial.avif') }]
+
+export const BLOG_ART = [url('blog/post-1.avif'), url('blog/post-2.avif'), url('blog/post-3.avif')]
+
+export const FOOTER_LOGO = url('footer/logo.avif')

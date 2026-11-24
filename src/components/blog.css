@@ -1,0 +1,44 @@
+/* Blog (live: Featured News): post cards sized by their content: 16:9 picture, then a text block padded 8u
+   (phones 6u) with the title (two lines) and the date. Three per row from 768px, one per view with a pager on phones. */
+.blog-car .car-col { display: flex; }
+@media (min-width: 768px) { .blog-car { --per-view: 3; } }
+
+.post {
+  --pad: calc(8 * var(--u));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: calc(3.5 * var(--u));
+  background-image: linear-gradient(#38365d 0%, #2f2e52 30%, #252644 65%, #1f1f38 100%);
+  color: inherit;
+  text-decoration: none;
+}
+.post-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #070810;
+  opacity: 0.8;
+  transition: opacity 1s ease-out;
+}
+.post:hover .post-img,
+.post:focus-visible .post-img { opacity: 1; }
+@media (pointer: coarse) { .post-img { opacity: 1; } }
+.post-text { display: flex; flex-direction: column; flex: 1; gap: calc(4.5 * var(--u)); padding: var(--pad); }
+.post-title {
+  min-height: 2.6em; /* two lines, so cards in a row match */
+  color: #e5ddff;
+  font-weight: 500;
+  font-size: calc(4.5 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.post-date { color: #ccc2f5; font-size: calc(4 * var(--u)); line-height: 1.4; letter-spacing: -0.015em; }
+@media (max-width: 767.98px) {
+  .post { --pad: calc(6 * var(--u)); border-radius: calc(3 * var(--u)); }
+  .post-text { gap: calc(3.5 * var(--u)); }
+  .post-title { min-height: 3em; font-size: calc(3.5 * var(--u)); line-height: 1.5; }
+}
