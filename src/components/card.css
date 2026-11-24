@@ -1,0 +1,174 @@
+/* Card. Sizes are live values in --u units, measured at 375/768/1024/1440/1920/2560 (see AGENTS.md). */
+.card {
+  --pad: calc(13 * var(--u));
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--pad);
+  border-radius: calc(7 * var(--u));
+  background: var(--card-bg, #252644);
+  color: #fff;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  container-type: inline-size;
+  transform-origin: 50%;
+  will-change: transform;
+}
+.card-art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.8;
+  transition: opacity 1s ease-out;
+  transform-origin: 50%;
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+}
+.card:hover .card-art,
+.card:focus-visible .card-art { opacity: 1; }
+@media (pointer: coarse) { .card-art { opacity: 1; } }
+.card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--art-position, center);
+}
+
+/* Art fades towards the side with the text so the text stays readable (live mask gradients). */
+.card--left  { --mask: radial-gradient(100% 200% at 0% bottom, #00000047 0%, #0000007a 52%, #000 87%); }
+.card--right { --mask: radial-gradient(100% 200% at 100% bottom, #00000047 0%, #0000007a 52%, #000 87%); }
+.card--project { --mask: linear-gradient(0deg, #00000047 0%, #0000007a 52%, #000 87%); }
+
+.card-text {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(3 * var(--u));
+  max-width: calc(92 * var(--u));
+  text-align: left;
+  transition: filter 1s ease-out;
+  filter: drop-shadow(0 0 10px #fff3) drop-shadow(0 20px 70px #0008);
+}
+.card:hover .card-text,
+.card:focus-visible .card-text { filter: drop-shadow(0 0 30px #ffffff4d) drop-shadow(0 50px 100px #000a); }
+
+.card-eyebrow {
+  color: var(--eyebrow, #f1eaff);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(4.5 * var(--u));
+  line-height: 1.3;
+  letter-spacing: 0.0175em;
+  text-transform: uppercase;
+}
+.card-title {
+  color: #fff9cb;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(14 * var(--u));
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.card-body {
+  color: #fff;
+  font-size: calc(4 * var(--u));
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  height: calc(12 * var(--u));
+  margin-top: calc(3 * var(--u));
+  padding: 0 calc(6 * var(--u)) 0 calc(4.5 * var(--u));
+  border-radius: 1000px;
+  background: var(--pill-bg, #fdfbff);
+  color: #0c0d1b;
+  font-weight: 500;
+  font-size: calc(4 * var(--u));
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  transition: background-color 1s ease-out;
+}
+.card-btn svg { width: calc(4.5 * var(--u)); height: calc(4.5 * var(--u)); flex: none; }
+.card:hover .card-btn,
+.card:focus-visible .card-btn { filter: brightness(0.92); }
+
+.card-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  margin: calc(-8 * var(--u)) 0 0 calc(-8 * var(--u));
+  border-radius: 9999px;
+  background: #11111766;
+  color: #fff;
+  transition: transform 0.5s ease-out, box-shadow 0.5s ease-out;
+}
+.card-play svg { width: 100%; height: 100%; }
+.card:hover .card-play,
+.card:focus-visible .card-play { transform: scale(1.05); box-shadow: 0 0 60px #ffffff59; }
+
+/* Wide formats (landscape art): fixed aspect, text beside the art. */
+.card--featured { aspect-ratio: 5 / 2; }
+.card--wide { aspect-ratio: 5 / 2; }
+.card--tall { aspect-ratio: 37 / 20; align-items: center; }
+.card--right .card-text { margin-left: auto; }
+.card--featured .card-title,
+.card--wide .card-title { font-size: calc(14 * var(--u)); }
+.card--tall .card-title { font-size: calc(17 * var(--u)); }
+.card--tall .card-eyebrow { font-size: calc(4.5 * var(--u)); }
+.card--tall .card-body { font-size: calc(4.5 * var(--u)); line-height: 1.3; }
+
+/* Project cards: art on top, title centred at the bottom, play button in the middle. */
+.card--project {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0 var(--pad) var(--pad);
+  height: 100%;
+}
+.card--project .card-text { align-items: center; text-align: center; gap: 0; max-width: none; width: 100%; }
+.card--project .card-eyebrow { font-size: calc(5 * var(--u)); line-height: 1.1; }
+.card--project .card-title { font-size: calc(13 * var(--u)); line-height: 0.9; }
+.card--project[data-title-size='2'] .card-title { font-size: calc(12 * var(--u)); }
+.card--project[data-title-size='3'] .card-title { font-size: calc(11 * var(--u)); }
+
+/* Phones in portrait: art on top as a square (3:2 for wide art), text underneath, as live. */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .card { --pad: calc(8 * var(--u)); border-radius: calc(3 * var(--u)); flex-direction: column; padding: 0 var(--pad) var(--pad); align-items: stretch; }
+  .card::before { content: ''; display: block; height: auto; margin: 0 calc(var(--pad) * -1); width: calc(100% + var(--pad) * 2); }
+  .card--featured, .card--wide, .card--tall { aspect-ratio: auto; justify-content: flex-end; }
+  .card--wide::before { aspect-ratio: 3 / 2; }
+  .card--featured::before, .card--tall::before { aspect-ratio: 1; }
+  .card--left, .card--right { --mask: linear-gradient(180deg, #000 0%, #000 50cqw, #00000070 100cqw, #0000001a 100%); }
+  .card--wide { --mask: linear-gradient(180deg, #000 0%, #000 calc(100cqw / 3), #00000070 calc(100cqw / 3 * 2), #0000001a 100%); }
+  .card-art img { object-position: var(--mobile-position, top); }
+  .card--right .card-text { margin-left: 0; }
+  .card-text { max-width: none; width: 100%; gap: calc(3 * var(--u)); }
+  .card-eyebrow { font-size: calc(4 * var(--u)); line-height: 1.3; }
+  .card-title, .card--tall .card-title, .card--featured .card-title, .card--wide .card-title { font-size: calc(11 * var(--u)); line-height: 0.9; }
+  .card-body, .card--tall .card-body { font-size: calc(4 * var(--u)); line-height: 1.2; }
+  .card-btn { height: calc(9.85 * var(--u)); padding: 0 calc(4 * var(--u)) 0 calc(5 * var(--u)); font-size: calc(3.5 * var(--u)); margin-top: calc(2 * var(--u)); }
+  .card-btn svg { width: calc(4 * var(--u)); height: calc(4 * var(--u)); }
+  .card--project { aspect-ratio: auto; height: 100%; padding: 0 var(--pad) var(--pad); }
+  .card--project::before { aspect-ratio: 1; }
+  .card--project .card-title, .card--project[data-title-size='2'] .card-title { font-size: calc(12 * var(--u)); }
+  .card--project[data-title-size='3'] .card-title { font-size: calc(11 * var(--u)); }
+  .card--project .card-eyebrow { font-size: calc(4 * var(--u)); }
+  .card-play { width: calc(15.75 * var(--u)); height: calc(15.75 * var(--u)); }
+}
+/* The text block can't be wider than the card on phones in landscape. */
+@media (max-width: 767.98px) and (orientation: landscape) {
+  .card { --pad: calc(8 * var(--u)); }
+}

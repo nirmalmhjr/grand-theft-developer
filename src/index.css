@@ -40,15 +40,24 @@
 @media (min-aspect-ratio: 2.25) { :root { --x0: 4.5; } }
 @media (max-width: 767.98px) and (orientation: landscape) { :root { --x0: 2; --gutter: 15vw; } }
 
+:root.is-locked,
+:root.is-locked body {
+  overflow: hidden;
+}
+
 :where(a, button):focus-visible {
   outline: 2px solid #ffb2c6;
   outline-offset: 3px;
 }
 
+/* Only html paints the page colour: it becomes the canvas, so sections at z-index -1 show above it
+   (a background on body would paint over them). */
+html {
+  background: var(--color-page);
+}
 html,
 body {
   color-scheme: dark;
-  background: var(--color-page);
   -webkit-text-size-adjust: none;
   min-height: 100vh;
   max-width: 100%;

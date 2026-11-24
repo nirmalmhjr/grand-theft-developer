@@ -19,7 +19,7 @@ if (opts.scroll) { await page.evaluate(y => window.scrollTo(0, y), +opts.scroll)
 mkdirSync('.measure', { recursive: true })
 if (opts.shot) await page.screenshot({ path: `.measure/${opts.shot}.png` })
 const data = await page.evaluate(({ selectors, maxY }) => {
-  const props = ['position','display','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','color','backgroundColor','borderRadius','padding','margin','opacity','zIndex','objectFit','objectPosition','mixBlendMode','transform','filter','textShadow','boxShadow','border','textAlign']
+  const props = ['position','display','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','color','backgroundColor','borderRadius','padding','margin','opacity','zIndex','objectFit','objectPosition','mixBlendMode','transform','filter','textShadow','boxShadow','border','textAlign','backgroundImage']
   const els = selectors.length ? selectors.flatMap(s => [...document.querySelectorAll(s)]) : [...document.body.querySelectorAll('*')]
   return els.map(el => {
     const r = el.getBoundingClientRect(), cs = getComputedStyle(el)

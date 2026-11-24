@@ -1,13 +1,76 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Background from './components/Background.jsx'
+import Loader from './components/Loader.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import MeetDeveloper from './components/MeetDeveloper.jsx'
+import Services from './components/Services.jsx'
+import { startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './lib/scroll.js'
+import { loadHeroAssets } from './lib/heroAssets.js'
+
+// The live site gives up on the intro after 15s of loading and shows the page anyway.
+const LOAD_TIMEOUT = 15000
 
 export default function App() {
+  const hero = useRef(null)
+  const navRef = useRef(null)
+  const lightRef = useRef(null)
+  const overlayRef = useRef(null)
+  const assets = useRef(null)
+  const [ready, setReady] = useState(false) // fonts and images loaded
+  const [loaderGone, setLoaderGone] = useState(false)
+  const [intro, setIntro] = useState('pending') // pending -> playing -> done
+
+  // Scroll stays locked until the intro has finished.
+  useEffect(() => {
+    document.documentElement.classList.toggle('is-locked', intro !== 'done')
+  }, [intro])
+
+  // Smooth scrolling starts once the intro has handed scroll back.
+  useEffect(() => {
+    if (intro !== 'done') return
+    startSmoothScroll()
+    ScrollTrigger.refresh()
+    return stopSmoothScroll
+  }, [intro])
+
+  // Images and fonts change section heights: re-measure every trigger once the page has fully loaded.
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    document.fonts?.ready.then(refresh)
+    return () => window.removeEventListener('load', refresh)
+  }, [])
+
+  useEffect(() => {
+    let timer
+    const proceed = (value) => {
+      clearTimeout(timer)
+      assets.current = value
+      setReady(true)
+    }
+    loadHeroAssets().then(proceed, () => proceed(null))
+    timer = setTimeout(() => proceed(null), LOAD_TIMEOUT)
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Called by the loader the moment it starts to fade: the intro plays behind it.
+  const onFadeout = useCallback(() => {
+    setIntro('playing')
+    hero.current.play(assets.current)
+  }, [])
+  const onLoaderDone = useCallback(() => setLoaderGone(true), [])
+
   return (
-    <>
-      <Navbar />
+    <div className="page" data-intro={intro}>
+      <Background lightRef={lightRef} overlayRef={overlayRef} />
+      <Navbar ref={navRef} />
       <main>
-        <Hero />
+        <Hero ref={hero} navRef={navRef} lightRef={lightRef} overlayRef={overlayRef} onIntroDone={() => setIntro('done')} introDone={intro === 'done'} />
+        <MeetDeveloper lightRef={lightRef} />
+        <Services lightRef={lightRef} />
       </main>
-    </>
+      {!loaderGone && <Loader ready={ready} onFadeout={onFadeout} onDone={onLoaderDone} />}
+    </div>
   )
 }

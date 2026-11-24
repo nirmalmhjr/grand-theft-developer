@@ -1,15 +1,15 @@
 import { LINKS, NAVBAR } from '../content.js'
 import './navbar.css'
 
-export default function Navbar() {
+export default function Navbar({ ref }) {
   return (
-    <nav className="nav" aria-label="Main">
+    <nav className="nav" aria-label="Main" ref={ref}>
       <a className="nav-logo" href={LINKS.home} aria-label={NAVBAR.homeLabel}>
         <span aria-hidden="true">{NAVBAR.monogram}</span>
       </a>
       <div className="nav-end">
-        {/* Hidden until the hero scrolls away (scroll behaviour comes with the animation pass). */}
-        <a className="pill nav-pill" href={LINKS.hire} hidden aria-hidden="true" tabIndex={-1}>
+        {/* Faded in by Hero.jsx once the hero scrolls away (visibility:hidden keeps it out of the tab order until then). */}
+        <a className="pill nav-pill" href={LINKS.hire}>
           {NAVBAR.pill}
         </a>
         <button className="nav-menu" type="button" aria-label={NAVBAR.menuLabel}>

@@ -1,0 +1,47 @@
+/* Page background layers, z-order from the live site: base (-4), light (-3), overlay (-2). */
+.bg-base {
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  /* Touch screens have no cursor light, so they get the gradient instead of the flat colour. */
+  background: linear-gradient(189deg, #1f1f38 0.55%, #18182d 30.38%, #111222 65.19%, #0c0d1b 100%);
+}
+@media (pointer: fine) {
+  .bg-base { background: #0c0d1b; }
+}
+
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: transparent;
+}
+
+.bg-light {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  display: block;
+  width: 150vmax;
+  height: 150vmax;
+  border-radius: 100%;
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transform-origin: 50%;
+  will-change: opacity, transform;
+  background: radial-gradient(50% 50% at 50% 50%, #1f1f38 0%, transparent 100%);
+}
+.bg-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeComposite operator='in' in2='SourceGraphic'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' fill='black'/%3E%3C/svg%3E");
+}
+@media (pointer: coarse) {
+  .bg-light { display: none; }
+}

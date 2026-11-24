@@ -10,11 +10,14 @@
   max-width: 2560px;
   height: 100svh;
   margin: 0 auto;
+  overflow: clip; /* the intro canvas is taller than the viewport */
   padding: 0 var(--gutter);
   grid-template-columns: minmax(0, 1fr);
 }
 
 .hero-stack {
+  isolation: isolate;
+  will-change: transform, opacity;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,6 +30,20 @@
   width: 100%;
   aspect-ratio: 16 / 9;
 }
+.hero-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  display: block;
+  width: 100vw;
+  height: 150svh;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+/* Poster layers are swapped in over the canvas when the intro ends. */
+.hero-poster picture { opacity: 0; }
+
 .hero-poster picture,
 .hero-poster img {
   position: absolute;
@@ -213,3 +230,12 @@
 @media (pointer: fine) {
   .hero-button, .nav-pill { cursor: pointer; }
 }
+
+/* Before the intro plays everything but the loader is hidden (the timeline then fades each part in). */
+[data-intro='pending'] .hero-stack,
+[data-intro='pending'] .hero-info,
+[data-intro='pending'] .hero-fan,
+[data-intro='pending'] .nav {
+  visibility: hidden;
+}
+.hero-button:hover { background: #fdfbff; color: #9c4958; }

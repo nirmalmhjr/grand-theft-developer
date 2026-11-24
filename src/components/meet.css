@@ -1,0 +1,192 @@
+/* Meet the Developer (live: Launch Trailer). Values from the live CSS and measurements at 1440x900,
+   re-checked at 375/768/1024/1920/2560. 1.8vh is the live --k, the text sizes' viewport-height cap. */
+.mtd {
+  --k: 1.8vh;
+  position: relative;
+  z-index: -1;
+}
+@media (max-width: 767.98px) and (orientation: portrait) { .mtd { --k: 3vh; } }
+@media (min-aspect-ratio: 2.25), (max-width: 767.98px) and (orientation: landscape) { .mtd { --k: 2.25vh; } }
+
+.mtd-scene {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  width: 100vw;
+  height: 135lvh;
+  margin-top: -65lvh;
+}
+.mtd-bg {
+  position: relative;
+  z-index: 0;
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+.mtd-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#30195833 0%, #30195800 30%);
+}
+@media (max-width: 767.98px) { .mtd-bg::after { background: linear-gradient(#3019584d 0%, #30195800 30%); } }
+.mtd-bg picture { display: block; width: 100%; height: 100%; }
+.mtd-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+
+.mtd-content {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100dvh;
+  padding: 4% var(--gutter) min(calc(8 * var(--u)), calc(var(--k) * 2));
+  will-change: transform;
+  pointer-events: none;
+}
+.mtd-content > * { pointer-events: auto; }
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .mtd-content { padding: 20% calc(4 * var(--u)) min(calc(8 * var(--u)), calc(var(--k) * 2)); }
+}
+@media (min-aspect-ratio: 2.25), (max-width: 767.98px) and (orientation: landscape) {
+  .mtd-content { padding-top: 3%; }
+}
+.mtd-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(calc(4 * var(--u)), var(--k));
+  will-change: opacity;
+}
+@media (orientation: portrait) { .mtd-text { justify-content: center; min-height: 20%; } }
+.mtd-eyebrow {
+  margin: 0;
+  color: #fbd9e0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: min(calc(6 * var(--u)), calc(var(--k) * 1.5));
+  letter-spacing: 0.0175em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.mtd-title {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: min(calc(16 * var(--u)), calc(var(--k) * 4));
+  letter-spacing: 0.15em;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 0 32px #ffffff4d;
+  text-transform: uppercase;
+  will-change: opacity;
+}
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .mtd-title { font-size: min(calc(8 * var(--u)), calc(var(--k) * 2)); line-height: 1; }
+  .mtd-eyebrow { font-size: min(calc(5 * var(--u)), calc(var(--k) * 1.25)); }
+  .mtd-text { gap: min(calc(3 * var(--u)), calc(var(--k) * 0.75)); }
+}
+@media (min-aspect-ratio: 2.25), (max-width: 767.98px) and (orientation: landscape) {
+  .mtd-title { font-size: min(calc(12 * var(--u)), calc(var(--k) * 3)); }
+}
+
+.mtd-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: max(5vw, 10vh);
+  height: max(5vw, 10vh);
+  border-radius: 9999px;
+  color: #ffffffe6;
+  background: #11111733;
+  transform: translate(-50%, -50%);
+  transition: color 0.5s ease-out, background-color 0.5s ease-out, transform 0.5s ease-out, box-shadow 0.5s ease-out;
+}
+@media (min-width: 1440px) { .mtd-play { width: max(7vw, 10vh); height: max(7vw, 10vh); } }
+@media (max-width: 767.98px) { .mtd-play { width: calc(24 * var(--u)); height: calc(24 * var(--u)); } }
+.mtd-play svg { display: block; width: 100%; height: 100%; }
+.mtd-play:hover { color: #fff; background: #1111174d; transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 0 60px #ffffff59; }
+
+/* Cards that scroll up over the pinned scene. */
+.mtd-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  row-gap: calc(8 * var(--u));
+  width: 100vw;
+  margin-top: 135lvh;
+  padding: calc(32 * var(--u)) var(--gutter);
+  box-sizing: border-box;
+}
+@media (max-width: 767.98px) and (orientation: portrait) { .mtd-cards { padding-top: calc(20 * var(--u)); padding-bottom: calc(20 * var(--u)); } }
+
+.mtd-row-wrap {
+  --gap: 12px;
+  --per-view: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.mtd-row-wrap::-webkit-scrollbar { display: none; }
+.mtd-row { display: flex; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.mtd-col {
+  flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view));
+  aspect-ratio: 0.763;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) { .mtd-row-wrap { --gap: 16px; --per-view: 2; } .mtd-col { aspect-ratio: 0.767; } }
+@media (min-width: 1024px) { .mtd-row-wrap { --gap: 18px; } .mtd-col { aspect-ratio: 0.784; } }
+@media (min-width: 1280px) { .mtd-row-wrap { --per-view: 3; overflow: visible; } }
+@media (min-width: 1440px) { .mtd-row-wrap { --gap: 22.5px; } .mtd-col { aspect-ratio: 0.74; } }
+@media (min-width: 1920px) { .mtd-row-wrap { --gap: 25px; } .mtd-col { aspect-ratio: 0.724; } }
+@media (min-width: 2560px) { .mtd-row-wrap { --gap: 27.5px; } .mtd-col { aspect-ratio: 0.758; } }
+
+/* Reduced motion: no pin, no fades: the scene is a plain screen with its text, the cards follow. */
+.mtd.is-static { z-index: 0; }
+.is-static .mtd-scene { height: 100svh; margin-top: 0; }
+.is-static .mtd-bg { opacity: 1; visibility: visible; }
+.is-static .mtd-cards { margin-top: 0; }
+
+/* Pager under the swipeable row (live: pill with dots, shown below 1280px). */
+.mtd-pager {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: calc(3 * var(--u));
+  height: calc(12 * var(--u));
+  padding: 0 calc(6 * var(--u));
+  border-radius: 1000px;
+  background: #ffffff0d;
+}
+@media (min-width: 1280px) { .mtd-pager { display: none; } }
+.mtd-dot {
+  position: relative;
+  width: calc(2 * var(--u));
+  height: calc(2 * var(--u));
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: #fff3;
+  cursor: pointer;
+}
+.mtd-dot::after { content: ''; position: absolute; inset: calc(-4 * var(--u)); } /* bigger touch target */
+.mtd-dot.is-active { background: #fff; }
+
+/* Phones in portrait show a 375-wide slice of 16:9 art: keep the developer (right of centre) in it. */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  /* The art sits in the lower 80% so the developer's face stays clear of the title; a blurred copy of it fills the sky above. */
+  .mtd-bg::before { content: ''; position: absolute; inset: -5%; background: var(--scene) 84% 15% / cover; filter: blur(30px); }
+  .mtd-bg picture { position: absolute; inset: auto 0 0 0; height: 80%; -webkit-mask-image: linear-gradient(transparent 0, #000 18%); mask-image: linear-gradient(transparent 0, #000 18%); }
+  .mtd-bg img { object-position: 84% 50%; }
+}

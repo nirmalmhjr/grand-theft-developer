@@ -63,8 +63,8 @@
   background: #ffb2c6;
   color: #0c0d1b;
 }
-.nav-pill[hidden] {
-  display: inline-flex;
+.nav-pill {
+  opacity: 0;
   visibility: hidden;
 }
 
