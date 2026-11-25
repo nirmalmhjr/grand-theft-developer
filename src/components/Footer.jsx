@@ -11,11 +11,10 @@ const ICONS = {
       <path d="M4.5 10h3v9.500h-3zM10 10h2.800v1.400c.6-1 1.700-1.700 3.200-1.700 2.700 0 3.600 1.700 3.600 4.200v5.600h-3v-5c0-1.200-.4-2-1.500-2-1.200 0-2.100.9-2.100 2.2v4.800H10z" fill="currentColor" />
     </>
   ),
-  X: <path d="M5 4.5l14 15M19 4.5 5 19.500" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />,
-  YouTube: (
+  Email: (
     <>
-      <rect x="3" y="6" width="18" height="12" rx="3.5" fill="currentColor" />
-      <path d="m10.2 9.6 4.6 2.4-4.6 2.4z" fill="#111117" />
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="m4.5 7.5 7.5 6 7.5-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </>
   ),
 }
@@ -53,7 +52,7 @@ export default function Footer() {
           <ul className="ft-social">
             {FOOTER.socials.map((s) => (
               <li key={s.label}>
-                <a href={s.link} aria-label={s.label}>
+                <a href={s.link} aria-label={s.label} {...(s.link.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
                   <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[s.label]}</svg>
                 </a>
               </li>

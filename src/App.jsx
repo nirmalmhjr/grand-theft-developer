@@ -10,6 +10,8 @@ import Highlights from './components/Highlights.jsx'
 import Clients from './components/Clients.jsx'
 import Blog from './components/Blog.jsx'
 import Footer from './components/Footer.jsx'
+import Career from './components/Career.jsx'
+import Contact from './components/Contact.jsx'
 import { startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './lib/scroll.js'
 import { loadHeroAssets } from './lib/heroAssets.js'
 
@@ -76,8 +78,10 @@ export default function App() {
         <Services lightRef={lightRef} />
         <Kathmandu lightRef={lightRef} />
         <Highlights />
+        <Career />
         {/* <Clients /> */}
         <Blog />
+        <Contact />
       </main>
       <Footer />
       {!loaderGone && <Loader ready={ready} onFadeout={onFadeout} onDone={onLoaderDone} />}

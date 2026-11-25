@@ -333,7 +333,6 @@
   .pj-step-note { font-size: calc(4 * var(--u)); }
 }
 
-.pj-sec--contact { padding-top: calc(4 * var(--u)); }
 
 @media (prefers-reduced-motion: reduce) {
   .pj-window-shot img, .pj-feature:hover .pj-window-shot img { object-position: 50% 0; transition: none; }

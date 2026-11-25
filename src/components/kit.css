@@ -1,0 +1,79 @@
+/* Shared bits for our own sections and pages (not on the live site), in the page's language: --u sizes,
+   Barlow Condensed headings, pink eyebrows, the Kathmandu gradient and the card pill. Every text size has a px
+   floor so tablets (where 1u is ~2.5px) stay readable. */
+.kit-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  margin: 0 0 calc(3 * var(--u));
+  color: #ffb2c6;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: max(13px, calc(5 * var(--u)));
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.kit-title {
+  margin: 0;
+  color: #fff9cb;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: calc(14 * var(--u));
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.kit-text { margin: calc(4 * var(--u)) 0 0; color: #ccc2f5; font-size: max(15px, calc(4.5 * var(--u))); line-height: 1.45; text-wrap: pretty; }
+.kit-gradient {
+  background-image: linear-gradient(180deg, #fec497 10%, #e9639b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kit-actions { display: flex; flex-wrap: wrap; gap: calc(3 * var(--u)); margin-top: calc(8 * var(--u)); }
+.kit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  height: max(42px, calc(12 * var(--u)));
+  padding: 0 calc(6 * var(--u)) 0 calc(5 * var(--u));
+  border-radius: 1000px;
+  background: #ffb2c6;
+  color: #0c0d1b;
+  font-weight: 500;
+  font-size: max(14px, calc(4.5 * var(--u)));
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0 0 0 #ffb2c600;
+  transition: box-shadow 0.4s ease-out, background-color 0.3s ease-out, transform 0.4s ease-out;
+}
+.kit-btn svg { width: max(16px, calc(4.5 * var(--u))); height: max(16px, calc(4.5 * var(--u))); flex: none; }
+.kit-btn:hover { box-shadow: 0 0 40px #ffb2c666; transform: translateY(-2px); }
+.kit-btn--ghost { background: #ffffff0d; color: #fff; border: 1px solid #ffffff2e; }
+.kit-btn--ghost:hover { background: #ffffff1a; box-shadow: none; }
+
+.kit-chips { display: flex; flex-wrap: wrap; gap: calc(1.5 * var(--u)); margin: 0; padding: 0; list-style: none; }
+.kit-chips > * {
+  padding: calc(1 * var(--u)) calc(3 * var(--u));
+  border: 1px solid #ffffff1f;
+  border-radius: 1000px;
+  background: #ffffff0a;
+  color: #ddd6f5;
+  font-size: max(12px, calc(3.25 * var(--u)));
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .kit-eyebrow { font-size: calc(4 * var(--u)); }
+  .kit-title { font-size: calc(11 * var(--u)); }
+  .kit-text { font-size: calc(4 * var(--u)); }
+  .kit-btn { height: calc(12 * var(--u)); font-size: calc(4 * var(--u)); }
+  .kit-chips > * { font-size: calc(3.25 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kit-btn { transition: none; }
+  .kit-btn:hover { transform: none; }
+}

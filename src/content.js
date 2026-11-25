@@ -1,11 +1,14 @@
 // Every word on the page lives here, one object per section. Source of truth: CONTENT.md.
 
-// Every link on the page. Samples: replace each `#` with your own URL.
+// Every link on the site. Those still `#` are samples to replace.
 export const LINKS = {
   home: '#top',
   homePage: '/',
   projects: '/projects/',
-  hire: '#',
+  about: '/about/',
+  blog: '/blog/',
+  // Every page has a contact block with id="contact" (Contact.jsx).
+  hire: '#contact',
   watch: '#',
   ride: '#',
   plexBit: 'https://pbinfosystems.com/',
@@ -25,27 +28,20 @@ export const LINKS = {
   beatbox: 'https://beatbox.nirmal-maharjan.com.np/',
   tenzies: 'https://tenzies.nirmal-maharjan.com.np/',
   netflix: 'https://netflix.nirmal-maharjan.com.np/',
-  codeRescue: '#',
-  startProject: '#',
-  openToWork: '#',
-  afterHours: '#',
-  caseStudy: '#',
-  about: '#',
+  codeRescue: '/projects/#client-work',
+  startProject: '#contact',
+  openToWork: '#contact',
+  afterHours: '/projects/',
+  caseStudy: '/blog/vue-2-to-vue-3-migration/',
   clients: '#',
   clientsAll: '#',
   review: '#',
-  blog: '#',
-  post1: '#',
-  post2: '#',
-  post3: '#',
   buildYourOwn: '#',
-  github: '#',
-  linkedin: '#',
-  x: '#',
-  youtube: '#',
-  email: '#',
-  resume: '#',
-  privacy: '#',
+  github: 'https://github.com/nirmalmhjr',
+  linkedin: 'https://www.linkedin.com/in/nirmal-maharjan-513290a9/',
+  email: 'mailto:nirmalmhjr@gmail.com',
+  hireEmail: 'mailto:nirmalmhjr@gmail.com?subject=Frontend%20developer%20role',
+  resume: '/Nirmal-Maharjan-Resume.pdf',
 }
 
 export const DISCLAIMER = 'Fan-made GTA VI-style portfolio. Not affiliated with Rockstar Games.'
@@ -174,11 +170,6 @@ export const PROJECTS = {
     ],
     firstJob: { date: 'Nov 2023', title: 'First Job', text: 'Frontend Intern at Miracle Yard.' },
   },
-  contact: {
-    eyebrow: 'Open to Work', title: "Like What You See? Let's Talk.",
-    text: 'Available for freelance and contract work, remote or on site in Kathmandu.',
-    button: 'Hire Me', link: LINKS.hire,
-  },
 }
 
 export const MEET = {
@@ -195,9 +186,10 @@ export const MEET = {
 export const SERVICES = {
   cards: [
     {
-      title: 'Code Rescue',
-      text: 'For existing teams: slow pages, flaky deploys or a codebase nobody wants to touch. I find the problems, fix them and leave it documented.',
-      button: "See What's Included",
+      // The art has "Your Site Glows" painted in.
+      title: 'Redesigns That Glow',
+      text: 'I redesigned the landing pages for Plexler, Sierra Adventurer and Prabhu Adventure, and built reusable inner-page components so the rest of the site stays consistent.',
+      button: 'See the Redesigns',
       link: LINKS.codeRescue,
     },
    {
@@ -214,6 +206,75 @@ export const SERVICES = {
 export const KATHMANDU = {
   title: 'Kathmandu, Nepal.',
   bio: "I'm Nirmal, a frontend developer with two years building products for startups, agencies and teams that need to ship fast without breaking things. I build and ship production websites, landing pages and CMS dashboards for real clients.\n\n Before code, I spent eight years in finance and pharma sales, so I'm at home with clients, deadlines and the business side of a product. I care about code the next developer will thank me for.",
+}
+
+// Where I've worked, newest first. Shared by the home page's Career Mode and the about page.
+const EXPERIENCE = [
+  {
+    role: 'Frontend Developer', company: 'Plex Bit Infosystems', start: 'Feb 2026', end: 'Present', current: true,
+    highlights: [
+      'Built the Paradise Hills Resort website and its admin dashboard (launching soon).',
+      "Built the entire CMS admin dashboard that powers the company's new website, and about half of the site's frontend.",
+      'On the Luxe multi-vendor e-commerce team, built the account and order pages, product search, blog, and brand, category and sale pages, and worked on checkout, Google sign-in and the wishlist.',
+      'Redesigned the landing pages for Plexler (an AI learning platform), Sierra Adventurer and Prabhu Adventure, plus reusable inner-page components for Prabhu.',
+    ],
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'TanStack Query'],
+  },
+  {
+    role: 'Frontend Developer', company: 'Galli Maps', start: 'Dec 2024', end: 'Jun 2025',
+    highlights: [
+      'Built the redesigned public website for Galli Maps, a Nepali maps app with 200K+ downloads.',
+      'Built the internal admin dashboard the team uses to manage the website, in React and Tailwind CSS.',
+      'Built Product Management, Order Processing and Bulk Message modules for the Nepal Dairy Project in Next.js.',
+      'Worked closely with the backend team to integrate REST APIs.',
+    ],
+    tech: ['React', 'Next.js', 'Tailwind CSS', 'REST APIs'],
+  },
+  {
+    role: 'Frontend Developer', company: 'Miracle Yard', start: 'Jun 2024', end: 'Sep 2024',
+    highlights: [
+      'Took over the Vue 2 to Vue 3/Nuxt 3 migration of meromenu.com, a live restaurant management system, and rebuilt most of its pages on my own in my first year.',
+      'Modernized the codebase for better performance and easier long-term maintenance.',
+    ],
+    tech: ['Vue 3', 'Nuxt 3'],
+  },
+  {
+    role: 'Frontend Intern', company: 'Miracle Yard', start: 'Nov 2023', end: 'Feb 2024',
+    highlights: [
+      'Supported senior developers in the early stages of a Vue 2 to Vue 3 migration.',
+      'Learned component structure, routing and Git workflows on internal projects.',
+    ],
+    tech: ['Vue', 'Nuxt', 'Git'],
+  },
+]
+
+// The four numbers, each backed by the work on the site.
+const STATS = [
+  { value: '1.8+', unit: 'yrs', label: 'building production frontends' },
+  { value: '8+', label: 'client projects built' },
+  { value: '3', label: 'admin dashboards built end to end' },
+  { value: '8', unit: 'yrs', label: 'client-facing work before code' },
+]
+
+// Home page: stats and the experience timeline, as missions.
+export const CAREER = {
+  id: 'career',
+  eyebrow: 'Career Mode',
+  title: 'Missions Completed',
+  text: "Where I've worked and what I built there. Each mission lists the part that was mine.",
+  stats: STATS,
+  statsLabel: 'Stats',
+  missionLabel: 'Mission',
+  currentLabel: 'In Progress',
+  doneLabel: 'Passed',
+  jobs: EXPERIENCE,
+  prequel: {
+    label: 'Prequel · 2014–2022',
+    title: 'Eight Years on the Business Side',
+    text: 'Accounting, then pharma sales: clients, targets and deadlines, before a single line of code.',
+  },
+  button: 'Read the Full Story',
+  link: LINKS.about,
 }
 
 // Text alternates left and right, so each sits where its art leaves room.
@@ -235,7 +296,7 @@ export const HIGHLIGHTS = {
   button: 'View Projects',
   link: LINKS.afterHours,
 },
-    { eyebrow: 'Case Study', title: 'The Heist: Shipped in Six Weeks', text: "How I rebuilt a booking platform's checkout and cut drop-offs by 31%.", button: 'Read the Case Study', link: LINKS.caseStudy },
+    { eyebrow: 'Case Study', title: 'The Heist: Vue 2 to Vue 3', text: 'How I took over a live restaurant platform and rebuilt most of it in Nuxt 3, in my first year as a developer.', button: 'Read the Case Study', link: LINKS.caseStudy },
    {
   eyebrow: 'Personal',
   title: 'A Little About Me',
@@ -252,19 +313,147 @@ export const CLIENTS = {
   link: LINKS.clients,
   cards: [
     { eyebrow: 'Sample Clients', title: 'Startups, Agencies and Product Teams', button: 'See All Clients', link: LINKS.clientsAll },
-    { eyebrow: 'Sample Review', title: '\u201cIncredibly fast, detail-oriented, and easy to work with.\u201d', button: 'Read the Review', link: LINKS.review },
+    { eyebrow: 'Sample Review', title: '“Incredibly fast, detail-oriented, and easy to work with.”', button: 'Read the Review', link: LINKS.review },
   ],
 }
 
+// Home page blog shelf. The posts themselves (title, date, tags, text) are src/posts/<slug>.mdx; the shelf
+// shows the newest three.
 export const BLOG = {
   title: 'Blog',
   linkLabel: 'View all',
   link: LINKS.blog,
-  posts: [
-    { title: '700 AI Agents Escaped and Became Hackers', date: 'November 3, 2026', link: LINKS.post1 },
-    { title: 'Agentic Engineering in 2026', date: 'October 21, 2026', link: LINKS.post2 },
-    { title: 'Think System Design & Architecture', date: 'October 8, 2026', link: LINKS.post3 },
+}
+
+// /blog/ and /blog/<slug>/.
+export const BLOG_PAGE = {
+  eyebrow: 'Blog',
+  title: 'Notes on React and the Web',
+  text: 'What I learn while building with React, Next.js and TypeScript, written down so it sticks.',
+  back: 'Back to Home',
+  all: 'All',
+  filterLabel: 'Filter posts by tag',
+  read: 'Read Article',
+  minutes: 'min read',
+  latest: 'Latest',
+  backToBlog: 'All Posts',
+  more: 'Keep Reading',
+  project: 'From the project',
+  notFound: { title: 'Post Not Found', text: 'The link may be broken, or the post may have moved.', button: 'See All Posts' },
+}
+
+// /about/: a GTA-style character profile.
+export const ABOUT = {
+  page: {
+    eyebrow: 'Character Profile',
+    title: 'From Ledgers to Layouts.',
+    text: "I'm Nirmal Maharjan, a frontend developer in Kathmandu, Nepal. I spent eight years in finance and pharma sales, then switched to code in 2023.",
+    back: 'Back to Home',
+    primary: 'Download Résumé',
+    secondary: 'Get in Touch',
+  },
+  card: {
+    label: 'Player',
+    name: 'Nirmal Maharjan',
+    role: 'Frontend Developer',
+    portraitAlt: 'Portrait of Nirmal Maharjan',
+    status: 'Open to Work',
+    rows: [
+      { label: 'Based in', value: 'Kathmandu, Nepal' },
+      { label: 'Main stack', value: 'Next.js + TypeScript' },
+      { label: 'Speaks', value: 'Nepali, Newari, English, Hindi' },
+      { label: 'Off-screen', value: 'Futsal, Music' },
+    ],
+  },
+  stats: STATS,
+  story: {
+    eyebrow: 'My Story',
+    title: 'How I Got Here',
+    paragraphs: [
+      'I started my career in accounting, then spent years in pharmaceutical sales, meeting clients every day and working to targets. Along the way I kept noticing how much good software shaped the work.',
+      'In 2023 I made the switch. I taught myself JavaScript, React and Vue, joined Miracle Yard as an intern, and within a year was rebuilding a live restaurant platform in Vue 3 on my own. At Galli Maps I built the public website and the admin dashboard behind it.',
+      'Today I work mainly in Next.js and TypeScript, building company websites, landing pages and CMS dashboards. My business background helps me ask the right questions before I write code.',
+    ],
+  },
+  strengths: {
+    eyebrow: 'What I Bring',
+    title: 'Why Teams Hire Me',
+    text: 'Each point is backed by real work on this site.',
+    items: [
+      { icon: 'code', title: 'Production Next.js & TypeScript', text: 'I build and ship client websites and landing pages at Plex Bit, from design to production.' },
+      { icon: 'dashboard', title: 'Dashboards End to End', text: 'I built the admin dashboards for Paradise Hills Resort, the new Plex Bit website and Galli Maps.' },
+      { icon: 'migrate', title: 'Learns Fast, Owns the Work', text: "Within my first year as a developer, I took over a live product's move from Vue 2 to Vue 3 and rebuilt most of it on my own." },
+      { icon: 'business', title: 'Business and Client Sense', text: 'Eight years in finance and sales taught me to understand requirements, talk to clients and hit deadlines.' },
+    ],
+  },
+  experience: { eyebrow: 'Experience', title: "Where I've Worked", jobs: EXPERIENCE, currentLabel: 'Current Role' },
+  beforeCode: {
+    eyebrow: 'Before Code',
+    title: 'Eight Years on the Business Side',
+    text: 'Accounting taught me accuracy and deadlines. Sales taught me to listen to what people actually need. Both show up in how I build interfaces.',
+    ledgerTitle: 'Balance Carried Forward',
+    columns: ['Period', 'Role', 'What I carried into dev work'],
+    rows: [
+      { period: '2022', role: 'Territory Executive', company: 'Shree Om Brothers (Pfizer India)', carried: 'Clear communication with clients' },
+      { period: '2017–22', role: 'Medical Sales Officer', company: 'Omnica Laboratories', carried: 'Understanding what users actually need' },
+      { period: '2014–17', role: 'Account Officer', company: 'Max International', carried: 'Accuracy, records and deadlines' },
+    ],
+    totalLabel: 'Total',
+    total: '8 yrs business + 1.8+ yrs frontend',
+  },
+  skills: {
+    eyebrow: 'Loadout',
+    title: 'What I Work With',
+    text: 'Highlighted tools are what I use every day. Vue and Nuxt are from earlier roles.',
+    earlier: 'Earlier',
+    groups: [
+      { title: 'Languages', items: [{ name: 'TypeScript', main: true }, { name: 'JavaScript', main: true }, { name: 'HTML' }, { name: 'CSS' }] },
+      { title: 'Frameworks', items: [{ name: 'Next.js', main: true }, { name: 'React', main: true }, { name: 'Vue 3', earlier: true }, { name: 'Nuxt 3', earlier: true }] },
+      { title: 'Styling & Motion', items: [{ name: 'Tailwind CSS', main: true }, { name: 'GSAP' }, { name: 'Responsive design' }, { name: 'Figma' }] },
+      { title: 'Data & Tools', items: [{ name: 'REST APIs' }, { name: 'TanStack Query' }, { name: 'Node.js' }, { name: 'MongoDB' }, { name: 'Git & GitHub' }, { name: 'Vercel' }] },
+    ],
+  },
+  education: {
+    eyebrow: 'Education & Training',
+    title: 'Business Degree, Self-Taught Code',
+    groups: [
+      { title: 'Education', rows: [
+        { title: 'Master of Business Studies (MBS)', place: 'Shankar Dev Campus', year: '2019' },
+        { title: 'Bachelor of Business Studies (BBS)', place: 'Public Youth Campus', year: '2011' },
+        { title: 'CA Foundation', place: 'ICAN', year: '2009' },
+      ] },
+      { title: 'Training', rows: [
+        { title: 'UI/UX Design crash course', place: 'Deerwalk Training Center', year: 'Course' },
+        { title: 'JavaScript and React', place: 'freeCodeCamp', year: 'Self-study' },
+        { title: 'Vue.js', place: 'The Net Ninja', year: 'Self-study' },
+      ] },
+    ],
+  },
+}
+
+// The contact block at the end of every page (id "contact", the target of every "Hire Me").
+export const CONTACT = {
+  id: 'contact',
+  eyebrow: 'Contact',
+  title: "Hiring a Frontend Developer? Let's Talk.",
+  text: "Send me a short note about the role and I'll get back to you. My résumé is one click away.",
+  primary: 'Email Me',
+  primaryLink: LINKS.hireEmail,
+  secondary: 'Download Résumé',
+  resumeLink: LINKS.resume,
+  resumeFile: 'Nirmal-Maharjan-Resume.pdf',
+  email: 'nirmalmhjr@gmail.com',
+  copy: 'Copy',
+  copied: 'Copied',
+  rows: [
+    { label: 'GitHub', value: '@nirmalmhjr', link: LINKS.github },
+    { label: 'LinkedIn', value: 'in/nirmal-maharjan', link: LINKS.linkedin },
+    { label: 'Looking for', value: 'Full-time frontend roles, remote or in Kathmandu' },
   ],
+  emailLabel: 'Email',
+  timeLabel: 'Local time',
+  timeZone: 'Asia/Kathmandu',
+  timeZoneLabel: 'Kathmandu (UTC+5:45)',
 }
 
 export const FOOTER = {
@@ -273,15 +462,15 @@ export const FOOTER = {
   socials: [
     { label: 'GitHub', link: LINKS.github },
     { label: 'LinkedIn', link: LINKS.linkedin },
-    { label: 'X', link: LINKS.x },
-    { label: 'YouTube', link: LINKS.youtube },
+    { label: 'Email', link: LINKS.email },
   ],
   links: [
-    { label: 'Email', link: LINKS.email },
-    { label: 'R\u00e9sum\u00e9', link: LINKS.resume },
-    { label: 'Privacy', link: LINKS.privacy },
+    { label: 'Projects', link: LINKS.projects },
+    { label: 'About', link: LINKS.about },
+    { label: 'Blog', link: LINKS.blog },
+    { label: 'Résumé', link: LINKS.resume },
   ],
   badge: { title: 'Rated D for Developer', text: 'Clean Code, Mild Refactoring, Frequent Coffee.', link: LINKS.about },
-  copyright: '\u00a9 2026 Grand Theft Developer.',
+  copyright: '© 2026 Grand Theft Developer.',
   disclaimer: DISCLAIMER,
 }

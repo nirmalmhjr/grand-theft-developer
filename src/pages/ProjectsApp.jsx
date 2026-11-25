@@ -1,11 +1,9 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { LINKS, PROJECTS } from '../content.js'
-import { HIGHLIGHT_ART, projectArt } from '../lib/art.js'
-import { ScrollTrigger, reducedMotion, scrollToElement, startSmoothScroll, stopSmoothScroll } from '../lib/scroll.js'
-import Background from '../components/Background.jsx'
-import Navbar from '../components/Navbar.jsx'
-import Footer from '../components/Footer.jsx'
+import { projectArt } from '../lib/art.js'
+import { reducedMotion, scrollToElement } from '../lib/scroll.js'
+import PageShell, { NAV_ROOM } from '../components/PageShell.jsx'
 import Card, { useCardMotion } from '../components/Card.jsx'
 import './projects.css'
 
@@ -25,7 +23,6 @@ const TONES = [
   { bg: '#3a2350', eyebrow: '#ffd4a8' },
 ]
 const tone = (i) => TONES[i % TONES.length]
-const NAV_ROOM = 120 // px left above a section when a chip scrolls to it
 
 // Fades and lifts the element's direct children in, one after another, when it scrolls into view.
 function useReveal(ref, { immediate = false } = {}) {
@@ -173,33 +170,13 @@ function Soon() {
 }
 
 export default function ProjectsApp() {
-  const lightRef = useRef(null)
-  const overlayRef = useRef(null)
-
-  useEffect(() => {
-    startSmoothScroll()
-    const refresh = () => ScrollTrigger.refresh()
-    window.addEventListener('load', refresh)
-    document.fonts?.ready.then(refresh)
-    // Arriving with a section hash (#learning-builds): land below the navbar.
-    const target = location.hash && document.getElementById(location.hash.slice(1))
-    if (target) requestAnimationFrame(() => scrollToElement(target, NAV_ROOM))
-    return () => {
-      window.removeEventListener('load', refresh)
-      stopSmoothScroll()
-    }
-  }, [])
-
-  const { work, learning, steps, contact } = PROJECTS
+  const { work, learning, steps } = PROJECTS
   const featured = work.items.filter((p) => p.featured)
   const rest = work.items.filter((p) => !p.featured)
   let step = 0
 
   return (
-    <div className="page page--projects">
-      <Background lightRef={lightRef} overlayRef={overlayRef} />
-      <Navbar homeHref={LINKS.homePage} showPill />
-      <main className="pj">
+    <PageShell className="page--projects" mainClass="pj">
         <Header />
 
         <section className="pj-sec" id={work.id} aria-labelledby={`${work.id}-title`}>
@@ -274,15 +251,6 @@ export default function ProjectsApp() {
           </ol>
         </section>
 
-        <section className="pj-sec pj-sec--contact" aria-label={contact.title}>
-          <Card
-            kind="wide" side="left" bg="#3a2350" pill="#ffd4a8" eyebrowColor="#ffd4a8" mobilePosition="72% 20%"
-            eyebrow={contact.eyebrow} title={contact.title} text={contact.text} button={contact.button}
-            art={HIGHLIGHT_ART.openToWork} href={contact.link}
-          />
-        </section>
-      </main>
-      <Footer />
-    </div>
+    </PageShell>
   )
 }

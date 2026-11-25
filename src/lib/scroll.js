@@ -16,7 +16,8 @@ let lenis = null
 // (the first wheel event with |deltaY| >= 60); Lenis scroll events feed ScrollTrigger; driven by gsap's ticker.
 export function startSmoothScroll() {
   if (lenis || reducedMotion() || ScrollTrigger.isTouch === 1) return
-  lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 1.2 })
+  // `anchors`: in-page links ("Hire Me" -> #contact) glide instead of jumping.
+  lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 1.2, anchors: true })
   lenis.on('scroll', ScrollTrigger.update)
   const tick = (t) => lenis?.raf(t * 1000)
   gsap.ticker.add(tick)
