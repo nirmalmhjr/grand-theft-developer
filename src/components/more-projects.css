@@ -1,0 +1,87 @@
+/* "More projects" strip under the home page's project row (our own, not on the live site). Sizes in --u. */
+.more {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  box-sizing: border-box;
+  width: 100%;
+  padding: calc(7 * var(--u)) calc(9 * var(--u));
+  border: 1px solid #ffffff14;
+  border-radius: calc(7 * var(--u));
+  background: linear-gradient(100deg, #252644 0%, #2b2347 55%, #3a2a4d 100%);
+  color: #cfc8ee;
+  text-decoration: none;
+  transform-origin: 50%;
+  will-change: transform;
+  transition: border-color 0.6s ease-out, box-shadow 0.6s ease-out;
+}
+.more:hover,
+.more:focus-visible { border-color: #ffb2c64d; box-shadow: 0 0 60px #ffb2c61f; }
+
+.more-thumbs { display: flex; flex: none; padding-left: calc(4 * var(--u)); }
+.more-thumb {
+  position: relative;
+  width: calc(17 * var(--u));
+  height: calc(11 * var(--u));
+  margin-left: calc(-4 * var(--u));
+  overflow: hidden;
+  border: 2px solid #2a2547;
+  border-radius: calc(1.75 * var(--u));
+  background: #1b1c36;
+  box-shadow: 0 6px 18px #0007;
+  transform: rotate(calc((var(--i) - (var(--n) - 1) / 2) * 3deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), margin 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.more-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.more:hover .more-thumb,
+.more:focus-visible .more-thumb {
+  margin-left: calc(-1 * var(--u));
+  transform: rotate(0deg) translateY(calc((var(--i) - (var(--n) - 1) / 2) * var(--i) * -0.25 * var(--u)));
+}
+
+.more-text { flex: 1; max-width: calc(130 * var(--u)); font-size: max(14px, calc(4.5 * var(--u))); line-height: 1.45; text-wrap: pretty; }
+.more-text strong {
+  color: #fff9cb;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.2em;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.more-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  height: max(38px, calc(12 * var(--u)));
+  margin-left: auto;
+  padding: 0 calc(5.5 * var(--u)) 0 calc(6.5 * var(--u));
+  border-radius: 1000px;
+  background: #fed6e3;
+  color: #693c56;
+  font-weight: 500;
+  font-size: max(13px, calc(4 * var(--u)));
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  box-shadow: 0 2px 40px #ffb3c740;
+  transition: box-shadow 0.5s linear;
+}
+.more-btn svg { width: calc(4.5 * var(--u)); height: calc(4.5 * var(--u)); transition: transform 0.4s ease-out; }
+.more:hover .more-btn,
+.more:focus-visible .more-btn { box-shadow: 0 0 28px #ffb2c652, 0 0 110px #ffb2c666; }
+.more:hover .more-btn svg { transform: translateX(15%); }
+
+/* Tablets: text wraps under the thumbnails' row height; phones: stacked and centred. */
+@media (max-width: 1023.98px) {
+  .more { gap: calc(6 * var(--u)); padding: calc(7 * var(--u)); }
+  .more-text { font-size: max(14px, calc(4 * var(--u))); }
+}
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .more { flex-direction: column; align-items: flex-start; gap: calc(5 * var(--u)); padding: calc(8 * var(--u)); border-radius: calc(3 * var(--u)); }
+  .more-thumb { width: calc(14 * var(--u)); height: calc(9 * var(--u)); }
+  .more-btn { margin-left: 0; height: calc(11 * var(--u)); font-size: calc(3.75 * var(--u)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-thumb, .more-btn svg { transition: none; }
+}

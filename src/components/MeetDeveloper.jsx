@@ -5,6 +5,7 @@ import { MEET_ART } from '../lib/art.js'
 import { reducedMotion } from '../lib/scroll.js'
 import Card, { PlayIcon } from './Card.jsx'
 import Carousel from './Carousel.jsx'
+import MoreProjects from './MoreProjects.jsx'
 import './meet.css'
 
 const PROJECT_BG = ['#21254c', '#31223e', '#4b2f54']
@@ -69,7 +70,7 @@ export default function MeetDeveloper({ lightRef }) {
     return () => ctx.revert()
   }, [lightRef, staticMode])
 
-  const { scene: s, featured, projects } = MEET
+  const { scene: s, featured, projects, hint } = MEET
 
   return (
     <section className={`mtd${staticMode ? ' is-static' : ''}`} ref={root} aria-labelledby="mtd-title">
@@ -106,12 +107,15 @@ export default function MeetDeveloper({ lightRef }) {
           label="Projects"
           items={projects.map((p, i) => (
             <Card
-              kind="project" bg={PROJECT_BG[i]} eyebrowColor={PROJECT_EYEBROW[i]}
-              eyebrow={p.eyebrow} title={p.title} titleSize={titleSize(p.title)} play
+              kind="project" bg={PROJECT_BG[i]} eyebrowColor={PROJECT_EYEBROW[i]} pill={PROJECT_EYEBROW[i]}
+              eyebrow={p.eyebrow} title={p.title} titleSize={titleSize(p.title)}
+              tech={p.tech} button={p.button} external
+              shot hint={hint}
               art={MEET_ART.projects[i]} href={p.link}
             />
           ))}
         />
+        <MoreProjects />
       </div>
     </section>
   )

@@ -36,3 +36,10 @@ export function stopSmoothScroll() {
   lenis.destroy()
   lenis = null
 }
+
+// Scrolls to an element (in-page links): through Lenis when it runs, so the glide matches the wheel; `offset`
+// leaves room for the fixed navbar.
+export function scrollToElement(el, offset = 0) {
+  if (lenis) lenis.scrollTo(el, { offset: -offset })
+  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: reducedMotion() ? 'auto' : 'smooth' })
+}

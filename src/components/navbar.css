@@ -56,6 +56,20 @@
   .nav-end { gap: calc(4 * var(--u)); }
 }
 
+/* Pill buttons (hero and navbar share the shape; here so every page has it). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1000px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: box-shadow 0.5s linear, background-color 0.5s linear, color 0.5s linear;
+}
+
 .nav-pill {
   height: calc(10 * var(--u));
   padding: 0 calc(5 * var(--u));
@@ -67,6 +81,7 @@
   opacity: 0;
   visibility: hidden;
 }
+.nav--pill .nav-pill { opacity: 1; visibility: visible; }
 
 /* Menu icon: two bars. */
 .nav-bars {

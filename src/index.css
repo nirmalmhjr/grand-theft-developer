@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* Sections sit at z-index -1 (over the fixed background layers); isolating main keeps them above its own box so they get the pointer. */
+main { isolation: isolate; }
+
 @font-face {
   font-family: 'Outfit';
   src: url('./assets/fonts/outfit-variable.woff2') format('woff2');
