@@ -1,5 +1,5 @@
 // Every picture the page's sections use (all cut to size in src/assets/site).
-const files = import.meta.glob('../assets/site/{meet-the-developer,services,highlights,clients,blog,footer,projects,about}/*.avif', { eager: true, query: '?url', import: 'default' })
+const files = import.meta.glob('../assets/site/{meet-the-developer,services,highlights,clients,blog,footer,projects}/*.avif', { eager: true, query: '?url', import: 'default' })
 const url = (path) => files[`../assets/site/${path}`]
 
 export const MEET_ART = {
@@ -22,7 +22,6 @@ export const HIGHLIGHT_ART = {
 
 export const CLIENT_ART = [{ desktop: url('clients/clients.avif') }, { desktop: url('clients/testimonial.avif') }]
 
-export const ABOUT_PORTRAIT = url('about/portrait.avif')
 
 export const FOOTER_LOGO = url('footer/logo.avif')
 

@@ -1,0 +1,46 @@
+/* Code card (our own design): an editor window in the page's colours. Type scales with the card's width (cqi)
+   so lines never wrap; the longest line is ~36 characters plus the line-number gutter. */
+.cc {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid #ffffff1f;
+  border-radius: calc(6 * var(--u));
+  background: radial-gradient(110% 60% at 100% 0%, #e9639b1f, #0000 65%), linear-gradient(180deg, #19183a, #121128);
+  box-shadow: 0 50px 120px #000b, 0 0 80px #e9639b26;
+}
+.cc-bar { display: flex; align-items: center; gap: 4cqi; height: 11cqi; min-height: 38px; padding: 0 4.5cqi; border-bottom: 1px solid #ffffff14; background: #ffffff08; }
+.cc-lights { display: flex; gap: 1.6cqi; }
+.cc-lights i { width: 2.8cqi; min-width: 9px; aspect-ratio: 1; border-radius: 50%; background: #ff5f57; }
+.cc-lights i:nth-child(2) { background: #febc2e; }
+.cc-lights i:nth-child(3) { background: #28c840; }
+.cc-tab { display: inline-flex; align-items: center; gap: 1.6cqi; color: #ccc2f5; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: max(11px, 3.1cqi); }
+.cc-tab b { padding: 0.1em 0.4em; border-radius: 3px; background: #7aa2f726; color: #7aa2f7; font-size: 0.8em; }
+
+.cc-code {
+  margin: 0;
+  padding: 1.3em 0 1.6em;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: min(16px, 3.55cqi);
+  line-height: 1.75;
+  color: #a9a3c9;
+}
+.cc-line { display: flex; padding-right: 1.2em; }
+.cc-line.is-hl { background: #ffb2c614; box-shadow: inset 2px 0 0 #ffb2c6; }
+.cc-num { flex: none; width: 4.8ch; padding-right: 1.4ch; box-sizing: border-box; color: #5d5880; text-align: right; user-select: none; }
+.cc-text { position: relative; white-space: pre; }
+.t-kw { color: #ff9ec0; }
+.t-id { color: #fff; }
+.t-type { color: #7dcfff; }
+.t-key { color: #e6e1ff; }
+.t-str { color: #fec497; }
+.t-p { color: #8f88b8; }
+.cc-caret { display: inline-block; width: 0.55em; height: 1.15em; margin-left: 0.15em; vertical-align: -0.2em; background: #ffb2c6; animation: cc-blink 1.06s steps(1) infinite; }
+@keyframes cc-blink { 50% { opacity: 0; } }
+
+.cc-status { display: flex; flex-wrap: wrap; gap: 1.5cqi 4cqi; padding: 2.4cqi 4.5cqi; border-top: 1px solid #ffffff14; background: #ffffff06; color: #8f88b8; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: max(10px, 2.8cqi); }
+.cc-status span { display: inline-flex; align-items: center; gap: 1.4cqi; }
+.cc-status span:first-child { color: #6ee7a8; }
+.cc-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+@media (max-width: 767.98px) { .cc { border-radius: calc(4 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .cc-caret { animation: none; } }

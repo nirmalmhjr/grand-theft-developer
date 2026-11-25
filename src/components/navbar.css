@@ -1,4 +1,6 @@
-/* Navbar. Sizes in --u units (see index.css). Measured on the live site at 375/768/1024/1440/1920/2560. */
+/* Navbar. Sizes in --u units (see index.css), measured on the live site at 375/768/1024/1440/1920/2560.
+   Deviation from live (user request): the sides follow the page gutter, so the monogram, pill and menu icon line
+   up with the content's edges instead of the window's (live: 6u / 7u / 10u from the window edge). */
 .nav {
   position: fixed;
   inset: 0 0 auto 0;
@@ -7,14 +9,16 @@
   justify-content: space-between;
   align-items: center;
   width: 100vw;
-  padding: calc(6 * var(--u));
+  box-sizing: border-box;
+  --nav-side: max(var(--gutter), calc((100vw - 2560px) / 2 + var(--gutter)));
+  padding: calc(6 * var(--u)) var(--nav-side);
   pointer-events: none;
 }
 @media (min-width: 768px) {
-  .nav { padding: calc(7 * var(--u)); }
+  .nav { padding-block: calc(7 * var(--u)); }
 }
 @media (min-width: 1024px) {
-  .nav { padding: calc(10 * var(--u)); }
+  .nav { padding-block: calc(10 * var(--u)); }
 }
 
 .nav > *,
@@ -96,8 +100,19 @@
   width: calc(5 * var(--u));
   height: var(--bar);
   background: currentColor;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
 }
+/* Open: the two bars cross into an X. */
+.nav--open .nav-bars span:first-child { transform: translateY(var(--bar)) rotate(45deg); }
+.nav--open .nav-bars span:last-child { transform: translateY(calc(-1 * var(--bar))) rotate(-45deg); }
+.nav-menu { transition: background-color 0.3s ease-out; }
+.nav-menu:hover { background: #ffffff14; }
+@media (prefers-reduced-motion: reduce) { .nav-bars span { transition: none; } }
 @media (min-width: 768px) {
   .nav-bars { --bar: round(calc(1.5 * var(--u)), 0.5px); }
   .nav-bars span { width: calc(7 * var(--u)); }
 }
+
+/* The bars sit inside a 12u button: pull it out so the bars' right edge meets the gutter line. */
+.nav-menu { margin-right: calc(-3.5 * var(--u)); }
+@media (min-width: 768px) { .nav-menu { margin-right: calc(-2.5 * var(--u)); } }

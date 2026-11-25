@@ -1,4 +1,6 @@
-/* Footer. Layout and sizes from the live CSS, measured at 375 / 768 / 1440: section padding 16u / 32u (phones 10u / 20u),
+/* Footer. Live sizes kept for the logo and social buttons; the layout is ours (user request): on 768+ a top row
+   on the page gutter (logo + tagline left, links + socials right), a hairline, then copyright left and the
+   disclaimer right. Phones: one centred stack. Originally from the live CSS, measured at 375 / 768 / 1440: section padding 16u / 32u (phones 10u / 20u),
    8u between blocks, logo 144px wide (162px from 1024), pill 6u x 12u, social buttons 12u, links and legal text 3u. */
 .ft {
   display: flex;
@@ -18,8 +20,10 @@
 @media (min-width: 2560px) { .ft-logo { width: 198px; } }
 .ft-logo img { display: block; width: 100%; height: auto; aspect-ratio: 807 / 540; }
 
-.ft-body { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); width: 100%; box-sizing: border-box; padding: 0 var(--gutter); }
-@media (max-width: 767.98px) { .ft-body { padding: 0 calc(8 * var(--u)); } }
+.ft-body { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); width: 100%; max-width: 2560px; box-sizing: border-box; padding: 0 var(--gutter); }
+.ft-top { display: flex; flex-direction: column; align-items: center; gap: calc(8 * var(--u)); width: 100%; }
+.ft-brand { display: flex; flex-direction: column; align-items: center; gap: calc(4 * var(--u)); }
+.ft-tagline { max-width: 36ch; margin: 0; color: #ccc2f5; font-size: max(14px, calc(3.75 * var(--u))); line-height: 1.5; text-align: center; text-wrap: balance; }
 
 .ft-pill {
   display: flex;
@@ -61,6 +65,8 @@
 .ft-nav ul { display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; list-style: none; }
 .ft-social a {
   display: flex;
+  min-width: 40px;
+  min-height: 40px;
   align-items: center;
   justify-content: center;
   width: calc(12 * var(--u));
@@ -70,9 +76,9 @@
   transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 .ft-social a:hover { background: #ffffff1a; color: #fff; }
-.ft-social svg { width: calc(5 * var(--u)); height: calc(5 * var(--u)); }
-.ft-links { flex-wrap: wrap; gap: calc(2 * var(--u)) calc(5 * var(--u)); }
-.ft-links a { display: block; color: #ccc2f5; font-size: calc(3 * var(--u)); line-height: 1.5; letter-spacing: -0.015em; text-decoration: none; }
+.ft-social svg { width: max(18px, calc(5 * var(--u))); height: max(18px, calc(5 * var(--u))); }
+.ft-links { flex-wrap: wrap; gap: calc(2 * var(--u)) calc(7 * var(--u)); }
+.ft-links a { display: block; color: #ccc2f5; font-size: max(14px, calc(4 * var(--u))); line-height: 1.5; letter-spacing: -0.015em; text-decoration: none; }
 .ft-links a:hover { color: #fff; text-decoration: underline; }
 @media (max-width: 767.98px) { .ft-links { gap: calc(2 * var(--u)) calc(4 * var(--u)); } }
 
@@ -84,5 +90,16 @@
 @media (max-width: 1023.98px) { .ft-badge-text { width: calc(65 * var(--u)); } }
 @media (max-width: 767.98px) { .ft-badge-text { width: calc(39 * var(--u)); } }
 
-.ft-legal { display: flex; flex-direction: column; align-items: center; gap: calc(1 * var(--u)); margin: 0; font-size: calc(3 * var(--u)); line-height: 1.5; letter-spacing: -0.015em; text-align: center; color: #ccc2f5; }
-@media (max-width: 767.98px) { .ft-legal { font-size: calc(3 * var(--u)); } }
+.ft-legal { display: flex; flex-direction: column; align-items: center; gap: calc(1 * var(--u)); width: 100%; margin: 0; padding-top: calc(6 * var(--u)); border-top: 1px solid #ffffff14; font-size: max(12px, calc(3 * var(--u))); line-height: 1.5; letter-spacing: -0.015em; text-align: center; color: #8f88b8; }
+@media (min-width: 768px) { .ft-legal { flex-direction: row; justify-content: space-between; text-align: left; } }
+
+
+/* 768+: the aligned rows (after the base rules so they win). */
+@media (min-width: 768px) {
+  .ft-top { flex-direction: row; justify-content: space-between; align-items: center; }
+  .ft-brand { flex-direction: row; align-items: center; gap: calc(7 * var(--u)); }
+  .ft-tagline { text-align: left; }
+  .ft-nav { flex-direction: column; align-items: flex-end; gap: calc(4 * var(--u)); }
+  .ft-nav ul { justify-content: flex-end; }
+  .ft-social { margin-right: calc(-3.5 * var(--u)); }
+}

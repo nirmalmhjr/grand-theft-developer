@@ -50,7 +50,19 @@ export const NAVBAR = {
   homeLabel: 'Grand Theft Developer, back to top',
   monogram: 'GTD',
   menuLabel: 'Open menu',
+  closeLabel: 'Close menu',
   pill: 'Hire Me',
+  // The menu panel (opened by the menu icon). `page` marks the current page.
+  menu: {
+    label: 'Menu',
+    links: [
+      { label: 'Home', text: 'Back to the start', link: '/', page: '/' },
+      { label: 'Projects', text: "Everything I've built", link: '/projects/', page: '/projects/' },
+      { label: 'About', text: 'Character profile', link: '/about/', page: '/about/' },
+      { label: 'Blog', text: 'Notes on React and the web', link: '/blog/', page: '/blog/' },
+      { label: 'Contact', text: "Let's talk", link: '#contact' },
+    ],
+  },
 }
 
 export const HERO = {
@@ -296,7 +308,7 @@ export const HIGHLIGHTS = {
   button: 'View Projects',
   link: LINKS.afterHours,
 },
-    { eyebrow: 'Case Study', title: 'The Heist: Vue 2 to Vue 3', text: 'How I took over a live restaurant platform and rebuilt most of it in Nuxt 3, in my first year as a developer.', button: 'Read the Case Study', link: LINKS.caseStudy },
+    { eyebrow: 'Case Study', title: 'Meromenu: Vue 2 to Vue 3', text: 'How I took over a live restaurant platform and rebuilt most of it in Nuxt 3, in my first year as a developer.', button: 'Read the Case Study', link: LINKS.caseStudy },
    {
   eyebrow: 'Personal',
   title: 'A Little About Me',
@@ -352,18 +364,23 @@ export const ABOUT = {
     primary: 'Download Résumé',
     secondary: 'Get in Touch',
   },
-  card: {
-    label: 'Player',
-    name: 'Nirmal Maharjan',
-    role: 'Frontend Developer',
-    portraitAlt: 'Portrait of Nirmal Maharjan',
-    status: 'Open to Work',
-    rows: [
-      { label: 'Based in', value: 'Kathmandu, Nepal' },
-      { label: 'Main stack', value: 'Next.js + TypeScript' },
-      { label: 'Speaks', value: 'Nepali, Newari, English, Hindi' },
-      { label: 'Off-screen', value: 'Futsal, Music' },
+  // The header's code card: my profile as a typed object (no photo). Rendered as TypeScript by AboutApp.jsx.
+  code: {
+    file: 'nirmal.ts',
+    lang: 'TS',
+    name: 'nirmal',
+    type: 'Developer',
+    fields: [
+      { key: 'role', value: 'Frontend Developer' },
+      { key: 'location', value: 'Kathmandu, Nepal' },
+      { key: 'stack', value: ['Next.js', 'TypeScript'] },
+      { key: 'builds', value: ['Company websites', 'Landing pages', 'CMS dashboards'], multiline: true },
+      { key: 'previously', value: 'Finance & sales' },
+      { key: 'speaks', value: ['Nepali', 'Newari', 'English', 'Hindi'], multiline: true },
+      { key: 'offScreen', value: ['Futsal', 'Music'] },
+      { key: 'openToWork', value: true, highlight: true },
     ],
+    status: ['Open to Work', 'TypeScript', 'UTF-8'],
   },
   stats: STATS,
   story: {
@@ -458,6 +475,7 @@ export const CONTACT = {
 
 export const FOOTER = {
   logoLabel: 'Grand Theft Developer',
+  tagline: 'Frontend developer in Kathmandu, Nepal. Building websites, landing pages and CMS dashboards with Next.js and TypeScript.',
   pill: { title: 'Build Your Own', text: "Want a portfolio like this? Here's how it was built, step by step.", link: LINKS.buildYourOwn },
   socials: [
     { label: 'GitHub', link: LINKS.github },

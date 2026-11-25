@@ -44,3 +44,14 @@ export function scrollToElement(el, offset = 0) {
   if (lenis) lenis.scrollTo(el, { offset: -offset })
   else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: reducedMotion() ? 'auto' : 'smooth' })
 }
+
+// Holds the page still while an overlay (the menu) is open: Lenis stops, and the native scroll is locked.
+export function lockScroll(on) {
+  document.documentElement.classList.toggle('is-menu-open', on)
+  if (lenis) on ? lenis.stop() : lenis.start()
+}
+
+// After the menu closes and the page can scroll again (its close takes ~0.35 s): glide to an element.
+export function scrollAfterMenu(el) {
+  setTimeout(() => el && scrollToElement(el, 0), reducedMotion() ? 0 : 350)
+}

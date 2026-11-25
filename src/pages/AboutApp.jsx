@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ABOUT, CAREER, CONTACT, LINKS } from '../content.js'
-import { ABOUT_PORTRAIT } from '../lib/art.js'
 import { reducedMotion } from '../lib/scroll.js'
 import { Missions, Stats } from '../components/Career.jsx'
 import PageShell from '../components/PageShell.jsx'
+import CodeCard from '../components/CodeCard.jsx'
 import '../components/kit.css'
 import '../components/career.css'
 import './projects.css'
@@ -48,17 +48,11 @@ function Head({ section, id, children }) {
   )
 }
 
-// Header: the pitch, and a GTA-style character card (portrait, name, status, stats rows).
+// Header: the pitch, and my profile as a typed object in an editor window (types itself in).
 function Profile() {
   const text = useRef(null)
-  const card = useRef(null)
-  const { page, card: c } = ABOUT
+  const { page } = ABOUT
   useReveal(text, { immediate: true })
-  useEffect(() => {
-    if (reducedMotion()) return
-    const tw = gsap.from(card.current, { y: 60, rotate: 6, autoAlpha: 0, duration: 1.4, ease: 'power3.out', delay: 0.3 })
-    return () => tw.revert()
-  }, [])
   return (
     <header className="ab-hero">
       <div className="ab-hero-text" ref={text}>
@@ -73,22 +67,7 @@ function Profile() {
           <a className="kit-btn kit-btn--ghost" href={`#${CONTACT.id}`}>{page.secondary}<Icon d={ARROW} /></a>
         </div>
       </div>
-      <figure className="ab-card" ref={card}>
-        <span className="ab-card-photo">
-          <img src={ABOUT_PORTRAIT} alt={c.portraitAlt} width="840" height="1024" draggable="false" />
-          <span className="ab-card-status"><i aria-hidden="true" />{c.status}</span>
-        </span>
-        <figcaption className="ab-card-body">
-          <span className="ab-card-label">{c.label}</span>
-          <strong className="ab-card-name">{c.name}</strong>
-          <span className="ab-card-role">{c.role}</span>
-          <dl className="ab-card-rows">
-            {c.rows.map((r) => (
-              <div key={r.label}><dt>{r.label}</dt><dd>{r.value}</dd></div>
-            ))}
-          </dl>
-        </figcaption>
-      </figure>
+      <CodeCard code={ABOUT.code} className="ab-code" />
     </header>
   )
 }

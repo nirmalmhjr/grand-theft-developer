@@ -8,52 +8,7 @@
 .ab-title { max-width: 10ch; font-size: calc(24 * var(--u)); }
 .ab-lead { max-width: 46ch; }
 
-.ab-card {
-  justify-self: end;
-  width: 100%;
-  max-width: calc(110 * var(--u));
-  margin: 0;
-  padding: calc(3 * var(--u));
-  border: 1px solid #ffffff1f;
-  border-radius: calc(6 * var(--u));
-  background: linear-gradient(160deg, #2b1f4a, #15152c 60%);
-  box-shadow: 0 50px 120px #000b, 0 0 80px #e9639b26;
-  /* rotate/translate, not transform: GSAP's entrance owns transform */
-  rotate: 2.5deg;
-  transition: rotate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.ab-card:hover { rotate: 0deg; translate: 0 -1%; }
-.ab-card-photo { position: relative; display: block; aspect-ratio: 1 / 1.05; overflow: hidden; border-radius: calc(4 * var(--u)); }
-.ab-card-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #0000 55%, #15152ccc), linear-gradient(200deg, #e9639b33, #0000 45%); }
-.ab-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
-.ab-card-status {
-  position: absolute;
-  z-index: 1;
-  left: calc(3.5 * var(--u));
-  bottom: calc(3.5 * var(--u));
-  display: inline-flex;
-  align-items: center;
-  gap: calc(1.75 * var(--u));
-  padding: calc(1 * var(--u)) calc(3 * var(--u));
-  border-radius: 1000px;
-  background: #0c0d1bcc;
-  color: #6ee7a8;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: max(12px, calc(3.5 * var(--u)));
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  backdrop-filter: blur(6px);
-}
-.ab-card-status i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
-.ab-card-body { display: grid; padding: calc(5 * var(--u)) calc(3 * var(--u)) calc(2 * var(--u)); }
-.ab-card-label { color: #ffb2c6; font-family: var(--font-display); font-weight: 700; font-size: max(11px, calc(3.25 * var(--u))); letter-spacing: 0.16em; text-transform: uppercase; }
-.ab-card-name { margin-top: calc(1 * var(--u)); color: #fff9cb; font-family: var(--font-display); font-weight: 900; font-size: calc(12 * var(--u)); line-height: 0.9; text-transform: uppercase; }
-.ab-card-role { margin-top: calc(1.5 * var(--u)); color: #ccc2f5; font-size: max(14px, calc(4 * var(--u))); }
-.ab-card-rows { display: grid; gap: calc(2 * var(--u)); margin: calc(5 * var(--u)) 0 0; }
-.ab-card-rows div { display: flex; justify-content: space-between; gap: calc(4 * var(--u)); padding-top: calc(2 * var(--u)); border-top: 1px dashed #ffffff1f; font-size: max(13px, calc(3.6 * var(--u))); }
-.ab-card-rows dt { color: #8f88b8; }
-.ab-card-rows dd { margin: 0; color: #fff; text-align: right; }
+.ab-code { justify-self: end; width: 100%; max-width: calc(120 * var(--u)); }
 
 /* Story */
 .ab-story { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: calc(16 * var(--u)); align-items: start; }
@@ -130,15 +85,11 @@
 }
 @media (max-width: 1023.98px) {
   .ab-hero, .ab-story, .ab-before { grid-template-columns: minmax(0, 1fr); row-gap: calc(10 * var(--u)); }
-  .ab-card { justify-self: center; max-width: calc(150 * var(--u)); }
+  .ab-code { justify-self: stretch; max-width: none; }
 }
 @media (max-width: 767.98px) {
   .ab { row-gap: calc(18 * var(--u)); }
   .ab-title { font-size: calc(17 * var(--u)); }
-  .ab-card { max-width: none; padding: calc(2.5 * var(--u)); border-radius: calc(4 * var(--u)); rotate: 1.5deg; }
-  .ab-card-name { font-size: calc(11 * var(--u)); }
-  .ab-card-role { font-size: calc(4 * var(--u)); }
-  .ab-card-rows div { font-size: calc(3.75 * var(--u)); }
   .ab-story-text { font-size: calc(4.5 * var(--u)); }
   .ab-strengths, .ab-loadout, .ab-edu { grid-template-columns: minmax(0, 1fr); gap: calc(5 * var(--u)); }
   .ab-strength, .ab-slot, .ab-edu-group { padding: calc(6 * var(--u)); border-radius: calc(3 * var(--u)); }
@@ -151,7 +102,6 @@
   .ab-edu-group strong { font-size: calc(4.25 * var(--u)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ab-card, .ab-strength { transition: none; }
-  .ab-card:hover { rotate: 2.5deg; translate: none; }
+  .ab-strength { transition: none; }
   .ab-strength:hover { translate: none; }
 }

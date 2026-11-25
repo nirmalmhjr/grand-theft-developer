@@ -4,7 +4,9 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 
 **Page:** title "Grand Theft Developer · Nirmal, Frontend Developer". Description: "Portfolio of Nirmal, a front developer in Kathmandu. Fan-made GTA VI-style portfolio. Not affiliated with Rockstar Games."
 
-**Navbar:** GTD monogram (links to the top), menu icon, pill "Hire Me" (→ the Contact block).
+**Navbar:** GTD monogram (links to the top), menu icon (opens the menu; labels "Open menu" / "Close menu"), pill "Hire Me" (→ the Contact block).
+
+**Menu** (side sheet from the right, opened by the menu icon): label "Menu"; links 01 Home "Back to the start", 02 Projects "Everything I've built", 03 About "Character profile", 04 Blog "Notes on React and the web", 05 Contact "Let's talk".
 
 **Hero**
 - Tagline (in the release date's place, two lines): "Frontend developer" / "Booking spring 2027"
@@ -64,7 +66,7 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 - Phone: "Local time" (Kathmandu, live) / "Kathmandu (UTC+5:45)"; rows Email "nirmalmhjr@gmail.com" (button "Copy" / "Copied"), GitHub "@nirmalmhjr", LinkedIn "in/nirmal-maharjan", Looking for "Full-time frontend roles, remote or in Kathmandu"
 
 **Footer**
-- Logo
+- Logo; tagline "Frontend developer in Kathmandu, Nepal. Building websites, landing pages and CMS dashboards with Next.js and TypeScript."
 - Socials: GitHub, LinkedIn, Email
 - Links: Projects, About, Blog, Résumé
 - "© 2026 Grand Theft Developer." and the disclaimer
@@ -100,7 +102,7 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 
 **About page** (`/about/`; same frame; a GTA-style character profile)
 - Header: link "Back to Home"; eyebrow "Character Profile"; title "From Ledgers to Layouts."; text "I'm Nirmal Maharjan, a frontend developer in Kathmandu, Nepal. I spent eight years in finance and pharma sales, then switched to code in 2023."; buttons "Download Résumé", "Get in Touch"
-- Character card (portrait): "Player" / "Nirmal Maharjan" / "Frontend Developer"; status "Open to Work"; Based in "Kathmandu, Nepal"; Main stack "Next.js + TypeScript"; Speaks "Nepali, Newari, English, Hindi"; Off-screen "Futsal, Music"
+- Code card (no photo), file "nirmal.ts" (TS): `const nirmal: Developer = { role: "Frontend Developer", location: "Kathmandu, Nepal", stack: ["Next.js", "TypeScript"], builds: ["Company websites", "Landing pages", "CMS dashboards"], previously: "Finance & sales", speaks: ["Nepali", "Newari", "English", "Hindi"], offScreen: ["Futsal", "Music"], openToWork: true }; export default nirmal;` status bar "Open to Work · TypeScript · UTF-8"
 - The four stats (as in Career Mode)
 - My Story / "How I Got Here": "I started my career in accounting, then spent years in pharmaceutical sales, meeting clients every day and working to targets. Along the way I kept noticing how much good software shaped the work." / "In 2023 I made the switch. I taught myself JavaScript, React and Vue, joined Miracle Yard as an intern, and within a year was rebuilding a live restaurant platform in Vue 3 on my own. At Galli Maps I built the public website and the admin dashboard behind it." / "Today I work mainly in Next.js and TypeScript, building company websites, landing pages and CMS dashboards. My business background helps me ask the right questions before I write code."
 - What I Bring / "Why Teams Hire Me" / "Each point is backed by real work on this site.": Production Next.js & TypeScript ("I build and ship client websites and landing pages at Plex Bit, from design to production."); Dashboards End to End ("I built the admin dashboards for Paradise Hills Resort, the new Plex Bit website and Galli Maps."); Learns Fast, Owns the Work ("Within my first year as a developer, I took over a live product's move from Vue 2 to Vue 3 and rebuilt most of it on my own."); Business and Client Sense ("Eight years in finance and sales taught me to understand requirements, talk to clients and hit deadlines.")

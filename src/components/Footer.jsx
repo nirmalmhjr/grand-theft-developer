@@ -37,10 +37,15 @@ export default function Footer() {
   const { pill, badge } = FOOTER
   return (
     <footer className="ft">
-      <a className="ft-logo" href="#top" aria-label={`${FOOTER.logoLabel}, back to top`}>
-        <img src={FOOTER_LOGO} alt="" width="807" height="540" loading="lazy" draggable="false" />
-      </a>
       <div className="ft-body">
+        {/* Top row (768+): logo and tagline on the left, links and socials on the right, on the page gutter. */}
+        <div className="ft-top">
+          <div className="ft-brand">
+            <a className="ft-logo" href="#top" aria-label={`${FOOTER.logoLabel}, back to top`}>
+              <img src={FOOTER_LOGO} alt="" width="807" height="540" loading="lazy" draggable="false" />
+            </a>
+            <p className="ft-tagline">{FOOTER.tagline}</p>
+          </div>
         {/* <a className="ft-pill" href={pill.link}>
           <strong className="ft-pill-title">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 3.5 12 9 17M15 7l5.5 5L15 17M13.5 5 10.5 19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -49,6 +54,9 @@ export default function Footer() {
           <span className="ft-pill-text">{pill.text}</span>
         </a> */}
         <nav className="ft-nav" aria-label="Footer">
+          <ul className="ft-links">
+            {FOOTER.links.map((l) => <li key={l.label}><a href={l.link}>{l.label}</a></li>)}
+          </ul>
           <ul className="ft-social">
             {FOOTER.socials.map((s) => (
               <li key={s.label}>
@@ -58,10 +66,8 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <ul className="ft-links">
-            {FOOTER.links.map((l) => <li key={l.label}><a href={l.link}>{l.label}</a></li>)}
-          </ul>
         </nav>
+        </div>
         {/* <a className="ft-badge" href={badge.link}>
           <Badge />
           <span className="ft-badge-text">

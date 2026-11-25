@@ -44,7 +44,9 @@ main { isolation: isolate; }
 @media (max-width: 767.98px) and (orientation: landscape) { :root { --x0: 2; --gutter: 15vw; } }
 
 :root.is-locked,
-:root.is-locked body {
+:root.is-locked body,
+:root.is-menu-open,
+:root.is-menu-open body {
   overflow: hidden;
 }
 
