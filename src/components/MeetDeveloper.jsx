@@ -81,19 +81,23 @@ export default function MeetDeveloper({ lightRef }) {
         </div>
         <div className="mtd-content" ref={content}>
           <div className="mtd-text" ref={text}>
-            <p className="mtd-eyebrow">{s.eyebrow}</p>
+            {/* <p className="mtd-eyebrow">{s.eyebrow}</p> */}
+            <br />
             <h2 className="mtd-title" id="mtd-title">{s.title}</h2>
           </div>
-          <a className="mtd-play" href={featured.link} ref={play} aria-label={`${s.playLabel}: ${s.title}`}>
+          {/* <a className="mtd-play" href={featured.link} ref={play} aria-label={`${s.playLabel}: ${s.title}`}>
             <PlayIcon />
-          </a>
+          </a> */}
         </div>
       </div>
 
       <div className="mtd-cards" ref={cards}>
         <Card
           kind="featured" side="left" bg="#252644" pill="#fdfbff" eyebrowColor="#f1eaff"
-          eyebrow={featured.eyebrow} title={featured.title} button={featured.button} icon="play"
+          // eyebrow={featured.eyebrow} 
+          title={featured.title} 
+          // button={featured.button} 
+          // icon="play"
           art={MEET_ART.featured} href={featured.link}
         />
         <Carousel

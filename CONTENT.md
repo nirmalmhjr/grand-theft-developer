@@ -7,14 +7,16 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 **Navbar:** GTD monogram (links to the top), menu icon, pill "Hire Me".
 
 **Hero**
-- Tagline (in the release date's place, two lines): "Full-stack developer" / "Booking spring 2027"
+- Tagline (in the release date's place, two lines): "Frontend developer" / "Booking spring 2027"
 - Button: "Hire Me"
-- Tech tags (in the platform logos' place): "React", "Node.js", "PostgreSQL"
+- Tech tags (in the platform logos' place): "Next.js", "React"
 - Fan-made line: the disclaimer, small, under the hero
 
 **Meet the Developer**
 - Scene: eyebrow "Watch", title "Meet the Developer", play button
-- Featured card (above the project cards, in the live "An Extended Look" card's place, sportbike art): eyebrow "Watch"; title "Ride Along"; button "Play"
+- Featured card (above the project cards, in the live "An Extended Look" card's place, sportbike art):  title "Ride Along";
+<!-- - Scene: eyebrow "Watch", title "Meet the Developer", play button
+- Featured card (above the project cards, in the live "An Extended Look" card's place, sportbike art): eyebrow "Watch"; title "Ride Along"; button "Play" -->
 - Project cards, in the order of their art (eyebrow → title): "AI" → "AI Book Assistant"; "3D Web" → "3D Basketball Website"; "Mobile" → "React Native Language App" (longer titles take the live site's smaller headline size)
 
 **Services**
@@ -23,7 +25,7 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 
 **Kathmandu, Nepal.** (scroll-scrubbed city video behind the text)
 - Title: "Kathmandu, Nepal."
-- Bio: "I'm Nirmal, a full-stack developer who has spent eight years building products for startups, agencies and teams that need to ship fast without breaking things. I work across the whole stack, from the interface people see to the API and database behind it, and I care about code the next developer will thank me for."
+- Bio: "I'm Nirmal, a frontend developer who has spent two years building products for startups, agencies and teams that need to ship fast without breaking things. I work across the whole stack, from the interface people see to the API and database behind it, and I care about code the next developer will thank me for."
 
 **Four wide cards** (in this order, text alternating left and right, so each sits where its art leaves room)
 | Eyebrow | Title | Text | Button |

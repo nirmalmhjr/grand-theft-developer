@@ -128,7 +128,7 @@ export default function Kathmandu({ lightRef }) {
       </div>
       <div className="kt-content" ref={content}>
         <h2 className="kt-title" id="kt-title">{KATHMANDU.title}</h2>
-        <p className="kt-bio">{KATHMANDU.bio}</p>
+        <p className="kt-bio whitespace-pre-line">{KATHMANDU.bio}</p>
       </div>
     </section>
   )

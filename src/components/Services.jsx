@@ -130,12 +130,14 @@ export default function Services({ lightRef }) {
         <div className="svc-glow" ref={glow} aria-hidden="true" />
         <Card
           kind="tall" side="right" bg="#4b2f54" pill="#ffd4a8" eyebrowColor="#ffd4a8"
-          title={rescue.title} text={rescue.text} button={rescue.button}
+          title={rescue.title} text={rescue.text} 
+          // button={rescue.button}
           art={SERVICES_ART.tall} href={rescue.link}
         />
         <Card
           kind="wide" side="right" bg="#243152" pill="#e6ffa3" eyebrowColor="#b8f0ea"
-          eyebrow={builds.eyebrow} title={builds.title.replace('Full-Stack ', 'Full-Stack ')} text={builds.text} button={builds.button}
+          eyebrow={builds.eyebrow} title={builds.title.replace('Full-Stack ', 'Full-Stack ')} text={builds.text}
+           button={builds.button}
           art={SERVICES_ART.short} mobilePosition="46% 0%" href={builds.link} className="card--end"
         />
       </div>

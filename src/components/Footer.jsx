@@ -42,13 +42,13 @@ export default function Footer() {
         <img src={FOOTER_LOGO} alt="" width="807" height="540" loading="lazy" draggable="false" />
       </a>
       <div className="ft-body">
-        <a className="ft-pill" href={pill.link}>
+        {/* <a className="ft-pill" href={pill.link}>
           <strong className="ft-pill-title">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 3.5 12 9 17M15 7l5.5 5L15 17M13.5 5 10.5 19" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {pill.title}
           </strong>
           <span className="ft-pill-text">{pill.text}</span>
-        </a>
+        </a> */}
         <nav className="ft-nav" aria-label="Footer">
           <ul className="ft-social">
             {FOOTER.socials.map((s) => (
@@ -63,14 +63,14 @@ export default function Footer() {
             {FOOTER.links.map((l) => <li key={l.label}><a href={l.link}>{l.label}</a></li>)}
           </ul>
         </nav>
-        <a className="ft-badge" href={badge.link}>
+        {/* <a className="ft-badge" href={badge.link}>
           <Badge />
           <span className="ft-badge-text">
             <span>{badge.title}</span>
             <hr />
             <span>{badge.text}</span>
           </span>
-        </a>
+        </a> */}
         <p className="ft-legal">
           <span>{FOOTER.copyright}</span> <span>{FOOTER.disclaimer}</span>
         </p>

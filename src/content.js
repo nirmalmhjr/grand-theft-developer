@@ -43,9 +43,9 @@ export const NAVBAR = {
 
 export const HERO = {
   title: 'Grand Theft Developer',
-  tagline: ['Full-stack developer', 'Booking spring 2027'],
+  tagline: ['Frontend developer', 'Booking spring 2027'],
   button: 'Hire Me',
-  tags: ['React', 'Node.js', 'PostgreSQL'],
+  tags: ['Next.js', 'React'],
   disclaimer: DISCLAIMER,
 }
 
@@ -67,11 +67,12 @@ export const SERVICES = {
       button: "See What's Included",
       link: LINKS.codeRescue,
     },
-    {
-      eyebrow: 'For new products',
-      title: 'Full-Stack Builds',
-      text: 'Product, API and database, designed and shipped end to end, from the first sketch to production. Typically six to ten weeks.',
-      button: 'Start a Project',
+   {
+  eyebrow: 'Frontend Development',
+  title: 'Modern Web Experiences',
+  text: 'I build responsive, user-friendly web applications using React, Next.js, and TypeScript, turning ideas and designs into reliable, production-ready interfaces.',
+  button: 'Let’s Work Together',
+
       link: LINKS.startProject,
     },
   ],
@@ -79,16 +80,36 @@ export const SERVICES = {
 
 export const KATHMANDU = {
   title: 'Kathmandu, Nepal.',
-  bio: "I'm Nirmal, a full-stack developer who has spent eight years building products for startups, agencies and teams that need to ship fast without breaking things. I work across the whole stack, from the interface people see to the API and database behind it, and I care about code the next developer will thank me for.",
+  bio: "I'm Nirmal, a frontend developer with two years building products for startups, agencies and teams that need to ship fast without breaking things. I build and ship production websites, landing pages and CMS dashboards for real clients.\n\n Before code, I spent eight years in finance and pharma sales, so I'm at home with clients, deadlines and the business side of a product. I care about code the next developer will thank me for.",
 }
 
 // Text alternates left and right, so each sits where its art leaves room.
 export const HIGHLIGHTS = {
   cards: [
-    { eyebrow: 'Status', title: 'Open to Work', text: 'Available for freelance and contract work from spring 2027, remote or on site in Kathmandu.', button: 'Hire Me', link: LINKS.openToWork },
-    { eyebrow: 'Community', title: 'After Hours', text: "When the deploy's done, I'm out with Kathmandu's dev crowd: meetups, talks and the occasional late-night hackathon.", button: 'View All', link: LINKS.afterHours },
+    // { eyebrow: 'Status', title: 'Open to Work', text: 'Available for freelance and contract work from spring 2027, remote or on site in Kathmandu.', button: 'Hire Me', link: LINKS.openToWork },
+    {
+  eyebrow: 'Availability',
+  title: 'Open to Opportunities',
+  text: 'Currently available for full-time, freelance, and contract opportunities. Open to remote work and on-site roles in Kathmandu.',
+  button: 'Get in Touch',
+  link: LINKS.openToWork,
+},
+    // { eyebrow: 'Community', title: 'After Hours', text: "When the deploy's done, I'm out with Kathmandu's dev crowd: meetups, talks and the occasional late-night hackathon.", button: 'View All', link: LINKS.afterHours },
+    {
+  eyebrow: 'Beyond Work',
+  title: 'Always Exploring',
+  text: "Outside client work, I enjoy exploring new frontend technologies, experimenting with UI ideas, and building small projects that help me learn something new.",
+  button: 'View Projects',
+  link: LINKS.afterHours,
+},
     { eyebrow: 'Case Study', title: 'The Heist: Shipped in Six Weeks', text: "How I rebuilt a booking platform's checkout and cut drop-offs by 31%.", button: 'Read the Case Study', link: LINKS.caseStudy },
-    { eyebrow: 'Personal', title: 'Off the Clock', text: 'Open-source contributor, weekend game jammer and the one who always brings the coffee to the meetup.', button: 'More About Me', link: LINKS.about },
+   {
+  eyebrow: 'Personal',
+  title: 'A Little About Me',
+  text: "Beyond development, I enjoy exploring design ideas, learning new technologies, and finding inspiration in the little details that make digital experiences better.",
+  button: 'More About Me',
+  link: LINKS.about,
+}
   ],
 }
 

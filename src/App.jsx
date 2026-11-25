@@ -76,7 +76,7 @@ export default function App() {
         <Services lightRef={lightRef} />
         <Kathmandu lightRef={lightRef} />
         <Highlights />
-        <Clients />
+        {/* <Clients /> */}
         <Blog />
       </main>
       <Footer />
