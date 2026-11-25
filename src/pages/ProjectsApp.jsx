@@ -131,10 +131,15 @@ function Header() {
     history.replaceState(null, '', `#${id}`)
   }
   return (
-    <header className="pj-head" ref={ref}>
+    <header>
       <a className="pj-back" href={LINKS.homePage}>
         <span className="pj-back-arrow"><Icon d={ARROW} /></span>{page.back}
       </a>
+    
+    <div className="pj-head" ref={ref}>
+      {/* <a className="pj-back text-left" href={LINKS.homePage}>
+        <span className="pj-back-arrow"><Icon d={ARROW} /></span>{page.back}
+      </a> */}
       <p className="pj-eyebrow">{page.eyebrow}</p>
       <h1 className="pj-title">{page.title}</h1>
       <p className="pj-lead">{page.text}</p>
@@ -146,6 +151,7 @@ function Header() {
         ))}
       </nav>
       <p className="pj-hint"><span aria-hidden="true">↓</span> {page.hint}</p>
+    </div>
     </header>
   )
 }
