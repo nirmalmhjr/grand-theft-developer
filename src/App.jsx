@@ -12,8 +12,9 @@ import Blog from './components/Blog.jsx'
 import Footer from './components/Footer.jsx'
 import Career from './components/Career.jsx'
 import Contact from './components/Contact.jsx'
-import { startSmoothScroll, stopSmoothScroll, ScrollTrigger } from './lib/scroll.js'
+import { startSmoothScroll, stopSmoothScroll, ScrollTrigger, reducedMotion } from './lib/scroll.js'
 import { loadHeroAssets } from './lib/heroAssets.js'
+import { releaseMedia } from './lib/release.js'
 
 // The live site gives up on the intro after 15s of loading and shows the page anyway.
 const LOAD_TIMEOUT = 15000
@@ -36,6 +37,8 @@ export default function App() {
   // Smooth scrolling starts once the intro has handed scroll back.
   useEffect(() => {
     if (intro !== 'done') return
+    // Reduced motion shows the videos' posters only: skip straight to the last stage.
+    releaseMedia(reducedMotion() ? 'city' : 'videos')
     startSmoothScroll()
     ScrollTrigger.refresh()
     return stopSmoothScroll
@@ -63,6 +66,7 @@ export default function App() {
 
   // Called by the loader the moment it starts to fade: the intro plays behind it.
   const onFadeout = useCallback(() => {
+    releaseMedia('images')
     setIntro('playing')
     hero.current.play(assets.current)
   }, [])

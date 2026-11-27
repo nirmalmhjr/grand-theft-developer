@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { MEET } from '../content.js'
 import { MEET_ART } from '../lib/art.js'
 import { reducedMotion } from '../lib/scroll.js'
+import { useReleased } from '../lib/release.js'
 import Card, { PlayIcon } from './Card.jsx'
 import Carousel from './Carousel.jsx'
 import MoreProjects from './MoreProjects.jsx'
@@ -26,6 +27,7 @@ export default function MeetDeveloper({ lightRef }) {
   const play = useRef(null)
   const cards = useRef(null)
   const [staticMode] = useState(reducedMotion)
+  const show = useReleased('images')
   useEffect(() => {
     if (staticMode) return
     const light = lightRef.current
@@ -75,9 +77,9 @@ export default function MeetDeveloper({ lightRef }) {
   return (
     <section className={`mtd${staticMode ? ' is-static' : ''}`} ref={root} aria-labelledby="mtd-title">
       <div className="mtd-scene" ref={scene}>
-        <div className="mtd-bg" ref={bg} style={{ '--scene': `url(${MEET_ART.scene})` }}>
+        <div className="mtd-bg" ref={bg} style={show ? { '--scene': `url(${MEET_ART.scene})` } : undefined}>
           <picture ref={art}>
-            <img src={MEET_ART.scene} alt="" width="1672" height="858" draggable="false" />
+            <img src={show ? MEET_ART.scene : undefined} alt="" width="1672" height="858" decoding="async" draggable="false" />
           </picture>
         </div>
         <div className="mtd-content" ref={content}>

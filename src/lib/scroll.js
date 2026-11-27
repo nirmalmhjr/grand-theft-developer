@@ -3,6 +3,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
+// As the live site (scroll provider chunk): on touch devices, the address bar sliding in and out (a height-only
+// resize) doesn't re-measure every trigger mid-scroll, which made the pins jump on phones.
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export { ScrollTrigger }
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches

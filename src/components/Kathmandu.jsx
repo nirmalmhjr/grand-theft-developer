@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { KATHMANDU } from '../content.js'
 import { CITY_VIDEO } from '../lib/media.js'
 import { isMobile, reducedMotion } from '../lib/scroll.js'
+import { releaseMedia, useReleased } from '../lib/release.js'
 import './kathmandu.css'
 
 // The city clip is 149 frames at 24fps (6.2 s) played over the whole pin range (about 3000px at 1440x900, ~20px
@@ -20,6 +21,21 @@ export default function Kathmandu({ lightRef }) {
   const content = useRef(null)
   const [staticMode] = useState(reducedMotion)
   const [portrait] = useState(phonePortrait)
+  // Home page load order (lib/release.js): poster with the page's pictures; the file once the Services video
+  // has arrived, or as soon as the visitor is within a screen of this section (never in reduced motion).
+  const showPoster = useReleased('images')
+  const loadVideo = useReleased('city') && !staticMode
+
+  useEffect(() => {
+    if (staticMode) return
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      releaseMedia('city')
+      io.disconnect()
+    }, { rootMargin: '100% 0px' })
+    io.observe(root.current)
+    return () => io.disconnect()
+  }, [staticMode])
 
   useEffect(() => {
     const el = video.current
@@ -52,6 +68,8 @@ export default function Kathmandu({ lightRef }) {
     }
     const onSeeked = () => { seeking = false; seek() }
     el.addEventListener('seeked', onSeeked)
+    // The file arrives after the intro (lib/release.js): show the frame for where the page already is.
+    el.addEventListener('loadedmetadata', seek)
     const follow = gsap.quickTo(proxy, 't', { duration: 0.25, ease: 'none', onUpdate: () => { wanted = proxy.t; seek() } })
 
     const ctx = gsap.context(() => {
@@ -108,6 +126,7 @@ export default function Kathmandu({ lightRef }) {
     return () => {
       ctx.revert()
       el.removeEventListener('seeked', onSeeked)
+      el.removeEventListener('loadedmetadata', seek)
     }
   }, [lightRef, staticMode])
 
@@ -117,8 +136,8 @@ export default function Kathmandu({ lightRef }) {
         <video
           ref={video}
           className="kt-video"
-          src={portrait ? CITY_VIDEO.portrait : CITY_VIDEO.landscape}
-          poster={portrait ? CITY_VIDEO.posterPortrait : CITY_VIDEO.poster}
+          src={loadVideo ? (portrait ? CITY_VIDEO.portrait : CITY_VIDEO.landscape) : undefined}
+          poster={showPoster ? (portrait ? CITY_VIDEO.posterPortrait : CITY_VIDEO.poster) : undefined}
           muted
           playsInline
           preload="auto"

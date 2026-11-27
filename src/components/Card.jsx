@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger, reducedMotion } from '../lib/scroll.js'
+import { useReleased } from '../lib/release.js'
 import './card.css'
 
 const PLAY = 'M6.5 4.2v15.6a1 1 0 0 0 1.5.86l13-7.8a1 1 0 0 0 0-1.72l-13-7.8a1 1 0 0 0-1.5.86z'
@@ -65,6 +66,8 @@ export default function Card({
   const image = useRef(null)
 
   useCardMotion(root, image)
+  // Home page: the art waits until the hero's has loaded (lib/release.js).
+  const show = useReleased('images')
 
   const style = { '--card-bg': bg, '--pill-bg': pill, '--eyebrow': eyebrowColor }
   return (
@@ -76,9 +79,9 @@ export default function Card({
       style={style}
       data-title-size={titleSize}
     >
-      <picture className="card-art" ref={image} style={kind === 'stack' ? { '--art': `url(${art.desktop})` } : undefined}>
-        {art.mobile && <source media="(max-width: 767.98px) and (orientation: portrait)" srcSet={art.mobile} />}
-        <img src={art.desktop} alt="" draggable="false" style={mobilePosition ? { '--mobile-position': mobilePosition } : undefined} />
+      <picture className="card-art" ref={image} style={kind === 'stack' && show ? { '--art': `url(${art.desktop})` } : undefined}>
+        {art.mobile && show && <source media="(max-width: 767.98px) and (orientation: portrait)" srcSet={art.mobile} />}
+        <img src={show ? art.desktop : undefined} alt="" decoding="async" draggable="false" style={mobilePosition ? { '--mobile-position': mobilePosition } : undefined} />
       </picture>
       {shot && hint && (
         <span className="card-hint" aria-hidden="true">{hint} <span>↓</span></span>

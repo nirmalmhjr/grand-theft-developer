@@ -4,6 +4,7 @@ import { SERVICES } from '../content.js'
 import { SERVICES_ART } from '../lib/art.js'
 import { SERVICES_VIDEO } from '../lib/media.js'
 import { reducedMotion } from '../lib/scroll.js'
+import { releaseMedia, useReleased } from '../lib/release.js'
 import Card from './Card.jsx'
 import './services.css'
 
@@ -26,6 +27,10 @@ export default function Services({ lightRef }) {
   const glow = useRef(null)
   const [staticMode] = useState(reducedMotion)
   const [portrait] = useState(phonePortrait)
+  // Home page load order (lib/release.js): poster with the page's pictures, the file once the intro has ended
+  // (never in reduced motion, which shows the poster only); the city video follows once this one has arrived.
+  const showPoster = useReleased('images')
+  const loadVideo = useReleased('videos') && !staticMode
 
   useEffect(() => {
     const el = video.current
@@ -38,8 +43,13 @@ export default function Services({ lightRef }) {
         el.load()
       }
     }
+    const onReady = () => releaseMedia('city')
     el.addEventListener('error', onError)
-    return () => el.removeEventListener('error', onError)
+    el.addEventListener('canplaythrough', onReady)
+    return () => {
+      el.removeEventListener('error', onError)
+      el.removeEventListener('canplaythrough', onReady)
+    }
   }, [])
 
   useEffect(() => {
@@ -58,6 +68,8 @@ export default function Services({ lightRef }) {
     }
     const onSeeked = () => { seeking = false; seek() }
     el.addEventListener('seeked', onSeeked)
+    // The file arrives after the intro (lib/release.js): show the frame for where the page already is.
+    el.addEventListener('loadedmetadata', seek)
     // Smooths the 34 steps a little so scrolling slowly doesn't feel notched.
     const follow = gsap.quickTo(proxy, 't', { duration: 0.25, ease: 'none', onUpdate: () => { wanted = proxy.t; seek() } })
 
@@ -107,6 +119,7 @@ export default function Services({ lightRef }) {
     return () => {
       ctx.revert()
       el.removeEventListener('seeked', onSeeked)
+      el.removeEventListener('loadedmetadata', seek)
     }
   }, [lightRef, staticMode])
 
@@ -117,8 +130,8 @@ export default function Services({ lightRef }) {
         <video
           ref={video}
           className="svc-video"
-          src={portrait ? SERVICES_VIDEO.portrait : SERVICES_VIDEO.landscape}
-          poster={portrait ? SERVICES_VIDEO.posterPortrait : SERVICES_VIDEO.poster}
+          src={loadVideo ? (portrait ? SERVICES_VIDEO.portrait : SERVICES_VIDEO.landscape) : undefined}
+          poster={showPoster ? (portrait ? SERVICES_VIDEO.posterPortrait : SERVICES_VIDEO.poster) : undefined}
           muted
           playsInline
           preload="auto"

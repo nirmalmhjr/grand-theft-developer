@@ -1,5 +1,6 @@
 import { FOOTER } from '../content.js'
 import { FOOTER_LOGO } from '../lib/art.js'
+import { useReleased } from '../lib/release.js'
 import './footer.css'
 
 // Simple one-colour glyphs on a 24 grid (drawn for this page, not the brands' own marks).
@@ -35,6 +36,8 @@ function Badge() {
 
 export default function Footer() {
   const { pill, badge } = FOOTER
+  // Home page: lazy until the scroll videos have arrived, then loaded outright (lib/release.js).
+  const loading = useReleased('city') ? 'eager' : 'lazy'
   return (
     <footer className="ft">
       <div className="ft-body">
@@ -42,7 +45,7 @@ export default function Footer() {
         <div className="ft-top">
           <div className="ft-brand">
             <a className="ft-logo" href="#top" aria-label={`${FOOTER.logoLabel}, back to top`}>
-              <img src={FOOTER_LOGO} alt="" width="807" height="540" loading="lazy" draggable="false" />
+              <img src={FOOTER_LOGO} alt="" width="807" height="540" loading={loading} decoding="async" draggable="false" />
             </a>
             <p className="ft-tagline">{FOOTER.tagline}</p>
           </div>
