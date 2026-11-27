@@ -48,6 +48,11 @@ export default function Hero({ ref, navRef, lightRef, overlayRef, onIntroDone, i
       intro.current.play()
       if (import.meta.env.DEV) window.__intro = intro.current
     },
+    // Jump to the intro's last frame (the visitor tried to scroll): same end state, no motion left to wait for.
+    skip() {
+      const i = intro.current
+      if (i && i.timeline.progress() < 1) i.finish()
+    },
   }))
 
   // Resize or rotation mid-intro: jump to the finished state (as the live site does).

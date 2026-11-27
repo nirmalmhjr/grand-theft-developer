@@ -21,6 +21,7 @@ export default function MeetDeveloper({ lightRef }) {
   const root = useRef(null)
   const scene = useRef(null)
   const bg = useRef(null)
+  const dim = useRef(null)
   const art = useRef(null)
   const content = useRef(null)
   const text = useRef(null)
@@ -44,7 +45,10 @@ export default function MeetDeveloper({ lightRef }) {
         scrollTrigger: { scrub: true, trigger: scene.current, start: 'top top', end: '+=100%' },
       })
       enter.fromTo(bg.current, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power3.in' }, 0)
-      enter.fromTo(bg.current, { filter: 'brightness(0.2)' }, { filter: 'brightness(1)', ease: 'power1.in', duration: 61 }, 0)
+      // Live animates filter: brightness(.2 -> 1) on the scene; a black layer fading .8 -> 0 over it gives the
+      // same pixels (brightness b = black at 1 - b over opaque art) without re-filtering the whole screen each
+      // frame, which phones' GPUs can't keep up with.
+      enter.fromTo(dim.current, { opacity: 0.8 }, { opacity: 0, ease: 'power1.in', duration: 61 }, 0)
       enter.fromTo(play.current, { opacity: 0, pointerEvents: 'none' }, { opacity: 1, pointerEvents: 'all', duration: 40, ease: 'sine.in' }, 70)
       enter.fromTo(text.current, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power3.in', duration: 70 }, 30)
       if (light) enter.fromTo(light, { opacity: 0.5 }, { opacity: 0, duration: 61, immediateRender: false }, 0)
@@ -77,10 +81,11 @@ export default function MeetDeveloper({ lightRef }) {
   return (
     <section className={`mtd${staticMode ? ' is-static' : ''}`} ref={root} aria-labelledby="mtd-title">
       <div className="mtd-scene" ref={scene}>
-        <div className="mtd-bg" ref={bg} style={show ? { '--scene': `url(${MEET_ART.scene})` } : undefined}>
+        <div className="mtd-bg" ref={bg} style={show ? { '--scene-blur': `url(${MEET_ART.sceneBlur})` } : undefined}>
           <picture ref={art}>
             <img src={show ? MEET_ART.scene : undefined} alt="" width="1672" height="858" decoding="async" draggable="false" />
           </picture>
+          <div className="mtd-dim" ref={dim} />
         </div>
         <div className="mtd-content" ref={content}>
           <div className="mtd-text" ref={text}>

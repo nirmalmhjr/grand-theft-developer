@@ -20,7 +20,7 @@ export default function Blog() {
         label="Posts"
         items={POSTS.slice(0, 3).map((p) => (
           <a className="post" href={p.link}>
-            <img className="post-img" src={p.cover} alt="" width="1672" height="1045" loading={loading} decoding="async" draggable="false" />
+            <img className="post-img" src={p.coverSmall || p.cover} srcSet={p.coverSmall && `${p.coverSmall} 1080w, ${p.cover} 1672w`} sizes="(min-width: 768px) 28vw, 86vw" alt="" width="1672" height="1045" loading={loading} decoding="async" draggable="false" />
             <span className="post-text">
               <span className="post-title">{p.title}</span>
               <time className="post-date" dateTime={p.date}>{p.dateLabel}</time>

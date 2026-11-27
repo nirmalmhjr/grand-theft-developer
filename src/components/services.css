@@ -23,6 +23,9 @@
   mask-image: linear-gradient(#000 60.01%, #0000004d 80.01%, #0000 100.02%);
 }
 .svc > .pin-spacer:has(> .svc-wrap) { pointer-events: none; }
+/* Stands in for the live backdrop's brightness filter (Services.jsx). */
+/* Same box and scale as the video: the wrap below it is empty and must stay see-through. */
+.svc-dim { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; opacity: 0; transform-origin: 50% 50%; }
 .svc-video {
   display: block;
   width: 100vw;

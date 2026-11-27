@@ -23,6 +23,7 @@ export default function Services({ lightRef }) {
   const root = useRef(null)
   const wrap = useRef(null)
   const video = useRef(null)
+  const dim = useRef(null)
   const cards = useRef(null)
   const glow = useRef(null)
   const [staticMode] = useState(reducedMotion)
@@ -74,7 +75,7 @@ export default function Services({ lightRef }) {
     const follow = gsap.quickTo(proxy, 't', { duration: 0.25, ease: 'none', onUpdate: () => { wanted = proxy.t; seek() } })
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(el, { scale: 1 }, {
+      gsap.fromTo([el, dim.current], { scale: 1 }, {
         scale: 1.1,
         scrollTrigger: { scrub: true, pinSpacing: false, pin: wrap.current, trigger: wrap.current, start: 'top top', endTrigger: cards.current, end: 'top top' },
       })
@@ -95,14 +96,16 @@ export default function Services({ lightRef }) {
         scrollTrigger: { scrub: true, trigger: wrap.current, start: 'top top+=25%', end: '+=100%' },
       })
       enter.fromTo(wrap.current, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power3.in', duration: 100 }, 0)
-      enter.fromTo(wrap.current, { filter: 'brightness(0.2)' }, { filter: 'brightness(1)', ease: 'power1.in', duration: 61 }, 0)
+      // Live animates filter: brightness() on the backdrop; a black layer at 1 - brightness gives the same pixels
+      // without re-filtering the full-screen video every frame (too much for phones' GPUs).
+      enter.fromTo(dim.current, { opacity: 0.8 }, { opacity: 0, ease: 'power1.in', duration: 61 }, 0)
 
       const leave = gsap.timeline({
         paused: true, defaults: { duration: 100, ease: 'none' },
         scrollTrigger: { scrub: true, trigger: cards.current, start: mobile ? 'top bottom-=40%' : 'top bottom-=20%', end: 'top top' },
       })
       leave.to(wrap.current, { opacity: 0, duration: 100 }, 0)
-      leave.fromTo(wrap.current, { filter: 'brightness(1)' }, { filter: 'brightness(.2)', duration: 20 }, 80)
+      leave.fromTo(dim.current, { opacity: 0 }, { opacity: 0.8, duration: 20 }, 80)
       leave.to(glow.current, { opacity: 0, duration: 20 }, 80)
 
       if (light) {
@@ -138,6 +141,7 @@ export default function Services({ lightRef }) {
           disablePictureInPicture
           tabIndex={-1}
         />
+        <div className="svc-dim" ref={dim} />
       </div>
       <div className="svc-cards" ref={cards}>
         <div className="svc-glow" ref={glow} aria-hidden="true" />

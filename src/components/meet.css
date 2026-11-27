@@ -34,6 +34,8 @@
   background: linear-gradient(#30195833 0%, #30195800 30%);
 }
 @media (max-width: 767.98px) { .mtd-bg::after { background: linear-gradient(#3019584d 0%, #30195800 30%); } }
+/* Stands in for the live scene's brightness filter (MeetDeveloper.jsx): above the art and its tint. */
+.mtd-dim { position: absolute; z-index: 1; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 .mtd-bg picture { display: block; width: 100%; height: 100%; }
 .mtd-bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
 
@@ -146,8 +148,9 @@
 
 /* Phones in portrait show a 375-wide slice of 16:9 art: keep the developer (right of centre) in it. */
 @media (max-width: 767.98px) and (orientation: portrait) {
-  /* The art sits in the lower 80% so the developer's face stays clear of the title; a blurred copy of it fills the sky above. */
-  .mtd-bg::before { content: ''; position: absolute; inset: -5%; background: var(--scene) 84% 15% / cover; filter: blur(30px); }
+  /* The art sits in the lower 80% so the developer's face stays clear of the title; a blurred copy of it fills the sky
+     above (blurred in the file: a CSS blur here was redone by the GPU every frame of the scene's fades). */
+  .mtd-bg::before { content: ''; position: absolute; inset: -5%; background: var(--scene-blur) 84% 15% / cover; }
   .mtd-bg picture { position: absolute; inset: auto 0 0 0; height: 80%; -webkit-mask-image: linear-gradient(transparent 0, #000 18%); mask-image: linear-gradient(transparent 0, #000 18%); }
   .mtd-bg img { object-position: 84% 50%; }
 }

@@ -44,6 +44,27 @@ export default function App() {
     return stopSmoothScroll
   }, [intro])
 
+  // Deviation from the live site, which keeps scroll locked for the whole intro (~4.6 s after the loader): a
+  // swipe, wheel turn or scroll key during it jumps to its last frame and hands scroll over at once. The first
+  // thing a phone visitor does is swipe, and a page that ignores it reads as slow.
+  useEffect(() => {
+    if (intro !== 'playing') return
+    const KEYS = new Set(['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'])
+    const skip = (e) => {
+      if (e.type === 'keydown' && !KEYS.has(e.key)) return
+      hero.current?.skip()
+    }
+    const opts = { passive: true }
+    window.addEventListener('wheel', skip, opts)
+    window.addEventListener('touchmove', skip, opts)
+    window.addEventListener('keydown', skip)
+    return () => {
+      window.removeEventListener('wheel', skip, opts)
+      window.removeEventListener('touchmove', skip, opts)
+      window.removeEventListener('keydown', skip)
+    }
+  }, [intro])
+
   // Images and fonts change section heights: re-measure every trigger once the page has fully loaded.
   useEffect(() => {
     const refresh = () => ScrollTrigger.refresh()

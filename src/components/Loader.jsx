@@ -3,9 +3,9 @@ import './loader.css'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-// Full-screen loader: our wordmark, sheen sweeping across it. When `ready` (fonts and images loaded) it waits for
-// the current sweep to finish, calls onFadeout (the hero intro starts behind it), fades the logo (1s) then the
-// overlay (1.3s). Timings and easings are the live site's.
+// Full-screen loader: our wordmark, sheen sweeping across it. When `ready` (fonts and images loaded) it calls
+// onFadeout (the hero intro starts behind it) and fades the logo (1s) and the overlay. Logo timing and easing are
+// the live site's; see the two deviations below.
 export default function Loader({ ready, onFadeout, onDone }) {
   const overlay = useRef(null)
   const logo = useRef(null)
@@ -20,15 +20,9 @@ export default function Loader({ ready, onFadeout, onDone }) {
         onDone()
         return
       }
+      // Deviation from the live loader, which lets the current sweep finish first (up to 2.15 s more on a fast
+      // load): it fades as soon as the hero is ready, with the sheen held where it is.
       const anims = logo.current.getAnimations({ subtree: true })
-      if (anims[0]) {
-        await new Promise((resolve) => {
-          logo.current.onanimationiteration = () => {
-            logo.current.onanimationiteration = null
-            resolve()
-          }
-        })
-      }
       anims.forEach((a) => a.pause())
       onFadeout()
       // Deviation from the live loader (logo 1 s, then overlay 1.3 s): the overlay starts clearing while the logo

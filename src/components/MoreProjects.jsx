@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { PROJECTS } from '../content.js'
-import { projectArt } from '../lib/art.js'
+import { projectThumb } from '../lib/art.js'
 import { useCardMotion } from './Card.jsx'
 import { useReleased } from '../lib/release.js'
 import './more-projects.css'
@@ -21,7 +21,7 @@ export default function MoreProjects() {
       <span className="more-thumbs" aria-hidden="true">
         {previews.map((name, i) => (
           <span className="more-thumb" key={name} style={{ '--i': i, '--n': previews.length }}>
-            <img src={projectArt(name).desktop} alt="" loading={loading} decoding="async" draggable="false" />
+            <img src={projectThumb(name)} alt="" loading={loading} decoding="async" draggable="false" />
           </span>
         ))}
       </span>
