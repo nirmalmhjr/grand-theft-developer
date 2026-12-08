@@ -23,6 +23,7 @@ export const LINKS = {
   macbook: 'https://macbookm4.nirmal-maharjan.com.np/',
   zentry: 'https://zentry.nirmal-maharjan.com.np/',
   amazon: 'https://amazon.nirmal-maharjan.com.np/',
+  vedicAshram: 'https://vedic.nirmal-maharjan.com.np/',
   rps: 'https://rps.nirmal-maharjan.com.np/',
   blackJack: 'https://black-jack.nirmal-maharjan.com.np/',
   beatbox: 'https://beatbox.nirmal-maharjan.com.np/',
@@ -152,6 +153,8 @@ export const PROJECTS = {
     text: 'Personal projects and clones where I practised new tools on my own time.',
     learnedLabel: 'Learned',
     items: [
+      // A concept only: the ashram hasn't agreed to use it, so never present it as client work.
+      { art: 'vedic-ashram', eyebrow: 'Concept redesign, frontend only', title: 'Vedic Ashram (concept)', text: "A concept redesign of a website for a yoga and Ayurveda ashram in Nepal, with retreats, teacher training, treks and booking pages. Not the ashram's official site.", learned: 'Organising a content-heavy site so visitors can find and book a program.', tech: ['Next.js', 'Tailwind CSS'], button: 'View concept', link: LINKS.vedicAshram },
       { art: 'devevents', eyebrow: 'Personal build', title: 'DevEvents', text: 'A developer event listing platform with dynamic routing and API integration.', learned: 'Full-stack Next.js: dynamic routes, API routes and MongoDB.', tech: ['Next.js', 'Tailwind CSS', 'MongoDB'], button: DEMO, link: LINKS.devevents },
       { art: 'macbook', eyebrow: 'Personal build', title: 'MacBook M4 Clone', text: 'An Apple-style product page with animations that play as you scroll.', learned: 'Scroll-triggered animation with GSAP and ScrollTrigger.', tech: ['React', 'Tailwind CSS', 'GSAP'], button: DEMO, link: LINKS.macbook },
       { art: 'zentry', eyebrow: 'Personal build', title: 'Zentry Clone', text: 'A futuristic gaming landing page with an immersive layout and motion.', learned: 'Complex, layered layouts and motion that stays smooth.', tech: ['React', 'Tailwind CSS'], button: DEMO, link: LINKS.zentry },

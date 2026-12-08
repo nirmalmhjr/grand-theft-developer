@@ -73,7 +73,7 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 - (Pill "Build Your Own" and badge "Rated D for Developer" / "Clean Code, Mild Refactoring, Frequent Coffee." are in `content.js` but switched off in `Footer.jsx`)
 
 **Projects page** (`/projects/`; same navbar, background and footer; all project links open in a new tab)
-- Header: link "Back to Home"; eyebrow "Projects"; title "Everything I've Built"; text "Client work from my jobs, projects I built to learn new tools, and the small apps where it all started."; chips "Client work" (8), "Learning builds" (4), "First steps" (5); hint "Hover a site to scroll through it"
+- Header: link "Back to Home"; eyebrow "Projects"; title "Everything I've Built"; text "Client work from my jobs, projects I built to learn new tools, and the small apps where it all started."; chips "Client work" (8), "Learning builds" (5), "First steps" (5); hint "Hover a site to scroll through it"
 - Labels: screenshot hint "Hover to scroll"; badge "Featured"; meters heading "My contribution"; statuses "Live", "Launching Soon", "In Progress"
 - Client Work: eyebrow "Client Work"; title "Work From My Jobs"; text "Each card says exactly which part I built."
 
@@ -90,6 +90,7 @@ Every word on the Grand Theft Developer page, section by section, in page order.
 
 - Placeholder strip: "Launching Soon" / "More client work" / "A few more client projects I've built are waiting to launch. They'll appear here once they're live."
 - Learning Builds: eyebrow "Learning Builds"; title "Things I Built to Learn"; text "Personal projects and clones where I practised new tools on my own time."; each card: eyebrow "Personal build", label "Learned", button "Live Demo"
+  - Vedic Ashram (concept), eyebrow "Concept redesign, frontend only", button "View concept": "A concept redesign of a website for a yoga and Ayurveda ashram in Nepal, with retreats, teacher training, treks and booking pages. Not the ashram's official site." / Learned "Organising a content-heavy site so visitors can find and book a program." / Next.js, Tailwind CSS. A concept, never client work: the ashram has not agreed to use it.
   - DevEvents: "A developer event listing platform with dynamic routing and API integration." / Learned "Full-stack Next.js: dynamic routes, API routes and MongoDB." / Next.js, Tailwind CSS, MongoDB
   - MacBook M4 Clone: "An Apple-style product page with animations that play as you scroll." / Learned "Scroll-triggered animation with GSAP and ScrollTrigger." / React, Tailwind CSS, GSAP
   - Zentry Clone: "A futuristic gaming landing page with an immersive layout and motion." / Learned "Complex, layered layouts and motion that stays smooth." / React, Tailwind CSS
